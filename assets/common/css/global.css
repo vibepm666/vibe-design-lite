@@ -83,6 +83,12 @@
   --wa-scrollbar-thumb-hover: rgba(0, 0, 0, 0.28);
   --wa-scrollbar-thumb-active: rgba(0, 0, 0, 0.36);
 
+  /* 浮层滚动条组件（面板默认；Win Chrome 忽略细条，故自绘） */
+  --wa-sb-thin: 3px;
+  --wa-sb-thick: 5px;
+  --wa-sb-thumb: rgba(17, 17, 19, 0.34);
+  --wa-sb-thumb-hover: rgba(17, 17, 19, 0.5);
+
   --wa-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --wa-duration: 180ms;
   --wa-duration-fast: 150ms;
@@ -136,6 +142,9 @@ html[data-theme="dark"] {
   --wa-scrollbar-thumb: rgba(255, 255, 255, 0.14);
   --wa-scrollbar-thumb-hover: rgba(255, 255, 255, 0.26);
   --wa-scrollbar-thumb-active: rgba(255, 255, 255, 0.34);
+
+  --wa-sb-thumb: rgba(255, 255, 255, 0.28);
+  --wa-sb-thumb-hover: rgba(255, 255, 255, 0.42);
 }
 
 *,
@@ -245,28 +254,39 @@ p {
   color: var(--wa-color-text);
 }
 
-.wa-theme-switch-fallback {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  pointer-events: none;
-  will-change: clip-path;
+/* 切换期间冻结落地背景过渡，避免与圆形展开叠化 */
+html.wa-theme-switching .wa-landing-bg,
+html.wa-theme-switching .wa-landing-bg *,
+html.wa-theme-switching .wa-landing-bg *::before,
+html.wa-theme-switching .wa-landing-bg *::after {
+  transition: none !important;
+  animation: none !important;
 }
 
-/* 明暗切换：从触发点圆形展开（View Transitions API；file:// 走 theme.js 遮罩降级） */
-html.wa-theme-switching::view-transition-old(root),
-html.wa-theme-switching::view-transition-new(root) {
+/* 明暗切换：截取真实页面帧，新主题从触发点向外扩（勿用纯色遮罩） */
+html.wa-theme-switching::view-transition-group(root) {
   animation-duration: var(--wa-theme-switch-duration);
   animation-timing-function: var(--wa-ease);
 }
 
+html.wa-theme-switching::view-transition-old(root),
+html.wa-theme-switching::view-transition-new(root) {
+  mix-blend-mode: normal;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
 html.wa-theme-switching::view-transition-old(root) {
   z-index: 1;
+  animation: none;
 }
 
 html.wa-theme-switching::view-transition-new(root) {
   z-index: 2;
   animation-name: wa-theme-circle-reveal;
+  animation-duration: var(--wa-theme-switch-duration);
+  animation-timing-function: var(--wa-ease);
 }
 
 @keyframes wa-theme-circle-reveal {

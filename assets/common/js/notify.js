@@ -57,7 +57,7 @@
       (text ? '<p class="wa-notify__text"></p>' : "") +
       "</div>" +
       '<button type="button" class="wa-notify__close" aria-label="关闭">' +
-      '<i class="fa-light fa-xmark" aria-hidden="true"></i>' +
+      '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' +
       "</button>";
 
     var titleEl = el.querySelector(".wa-notify__title");

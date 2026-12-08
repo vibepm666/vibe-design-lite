@@ -185,27 +185,38 @@
       var el = nodes[i];
       el.setAttribute("aria-pressed", dark ? "true" : "false");
       el.setAttribute("aria-label", dark ? "切换为亮色" : "切换为暗色");
+      var tip = dark ? "切换为亮色" : "切换为暗色";
       if (el.hasAttribute("data-tip") || el.classList.contains("wa-tip")) {
-        el.setAttribute("data-tip", dark ? "切换为亮色" : "切换为暗色");
+        el.setAttribute("data-tip", tip);
         el.removeAttribute("title");
       } else {
-        el.setAttribute("title", "切换主题");
+        el.setAttribute("title", tip);
       }
       var icons = el.querySelectorAll("i");
       for (var j = 0; j < icons.length; j += 1) {
         var ic = icons[j];
         if (
           !ic.classList.contains("fa-moon") &&
+          !ic.classList.contains("fa-moon-star") &&
           !ic.classList.contains("fa-sun") &&
           !ic.classList.contains("fa-lightbulb")
         ) {
           continue;
         }
-        // Free FA 须保留 fa-solid；勿再 remove 同名样式类（曾误把 fa-light→fa-solid 后剥掉）
-        ic.classList.remove("fa-regular", "fa-brands", "fa-sun");
-        ic.classList.add("fa-solid");
-        ic.classList.toggle("fa-moon", !dark);
-        ic.classList.toggle("fa-lightbulb", !!dark);
+        ic.classList.remove(
+          "fa-solid",
+          "fa-regular",
+          "fa-brands",
+          "fa-moon",
+          "fa-moon-star",
+          "fa-sun",
+          "fa-lightbulb"
+        );
+        if (dark) {
+          ic.classList.add("fa-solid", "fa-lightbulb");
+        } else {
+          ic.classList.add("fa-solid", "fa-moon");
+        }
       }
     }
   }
@@ -227,49 +238,16 @@
 
   function canUseViewTransition() {
     try {
-      if (window.location.protocol === "file:") return false;
+      /* Chromium 在 file:// 也支持 VT；纯色遮罩会盖住落地页内容变成「空白页」 */
       return typeof document.startViewTransition === "function";
     } catch (e) {
       return false;
     }
   }
 
-  function runThemeTransitionFallback(commit, x, y, r) {
-    var host = document.body || document.documentElement;
-    var oldBg = host ? getComputedStyle(host).backgroundColor : "";
-    var overlay = document.createElement("div");
-    overlay.className = "wa-theme-switch-fallback";
-    overlay.setAttribute("aria-hidden", "true");
-    if (oldBg) overlay.style.background = oldBg;
-    host.appendChild(overlay);
-
-    var from = "circle(" + r + "px at " + x + "px " + y + "px)";
-    var to = "circle(0px at " + x + "px " + y + "px)";
-    overlay.style.clipPath = from;
+  function runThemeTransitionFallback(commit) {
+    /* 无 VT 时不再铺纯色层（落地页会整页空白），直接切换 */
     commit();
-
-    var duration = themeSwitchDurationMs();
-    var easing = "cubic-bezier(0.22, 1, 0.36, 1)";
-    if (overlay.animate) {
-      var anim = overlay.animate([{ clipPath: from }, { clipPath: to }], {
-        duration: duration,
-        easing: easing,
-        fill: "forwards",
-      });
-      function removeOverlay() {
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-      }
-      anim.onfinish = removeOverlay;
-      anim.oncancel = removeOverlay;
-    } else {
-      overlay.style.transition = "clip-path " + duration + "ms " + easing;
-      requestAnimationFrame(function () {
-        overlay.style.clipPath = to;
-      });
-      window.setTimeout(function () {
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-      }, duration + 48);
-    }
   }
 
   function runThemeTransition(commit, opts) {
@@ -297,7 +275,7 @@
     root.style.setProperty("--wa-theme-switch-r", r + "px");
 
     if (!canUseViewTransition()) {
-      runThemeTransitionFallback(commit, x, y, r);
+      runThemeTransitionFallback(commit);
       return;
     }
 
@@ -316,7 +294,7 @@
       }
     } catch (e) {
       finishSwitching();
-      runThemeTransitionFallback(commit, x, y, r);
+      runThemeTransitionFallback(commit);
     }
   }
 

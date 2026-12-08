@@ -21,33 +21,37 @@
 
 ## 预览截图
 
-**落地首页** · `index.html`
+**模板封面** · `index.html`
 
-<p align="center"><img src="./screenshot/vibe-design-lite-01.png" alt="落地首页" width="900" /></p>
-
-**常用组件** · `components.html`
-
-<p align="center"><img src="./screenshot/vibe-design-lite-02.png" alt="常用组件" width="900" /></p>
-
-**登录页** · `login.html`
-
-<p align="center"><img src="./screenshot/vibe-design-lite-03.png" alt="登录页" width="900" /></p>
+<p align="center"><img src="./screenshot/vibe-design-lite-01.png" alt="模板封面" width="900" /></p>
 
 **工作台概览** · `shell-dashboard.html`（亮色）
 
-<p align="center"><img src="./screenshot/vibe-design-lite-04.png" alt="工作台概览" width="900" /></p>
+<p align="center"><img src="./screenshot/vibe-design-lite-02.png" alt="工作台概览" width="900" /></p>
+
+**登录页** · `login.html`（亮色）
+
+<p align="center"><img src="./screenshot/vibe-design-lite-03.png" alt="登录页" width="900" /></p>
 
 **数据列表** · `shell-data.html`（亮色）
 
-<p align="center"><img src="./screenshot/vibe-design-lite-05.png" alt="数据列表" width="900" /></p>
+<p align="center"><img src="./screenshot/vibe-design-lite-04.png" alt="数据列表" width="900" /></p>
 
-**卡片列表** · `shell-cards.html`（暗色）
+**卡片列表** · `shell-cards.html`（亮色）
 
-<p align="center"><img src="./screenshot/vibe-design-lite-06.png" alt="卡片列表" width="900" /></p>
+<p align="center"><img src="./screenshot/vibe-design-lite-05.png" alt="卡片列表" width="900" /></p>
 
-**表单页面** · `shell-form.html`（暗色）
+**交互组件** · `components.html`（亮色）
 
-<p align="center"><img src="./screenshot/vibe-design-lite-07.png" alt="表单页面" width="900" /></p>
+<p align="center"><img src="./screenshot/vibe-design-lite-06.png" alt="交互组件" width="900" /></p>
+
+**暗色模式** · `shell-dashboard.html`（暗色）
+
+<p align="center"><img src="./screenshot/vibe-design-lite-07.png" alt="暗色模式" width="900" /></p>
+
+**移动端模式**  · `shell-dashboard.html`（亮色）
+
+<p align="center"><img src="./screenshot/vibe-design-lite-08.png" alt="移动端模式" width="900" /></p>
 
 ---
 

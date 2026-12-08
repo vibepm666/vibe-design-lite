@@ -1,0 +1,1507 @@
+/**
+ * Vibe Lite 主题皮 — Vanilla Calendar Pro（对齐 Arco DatePicker 观感）
+ * 覆盖 --vc-* 与面板结构；勿并入 vanilla-calendar-pro/vanilla-calendar-pro.css。
+ * 路径：assets/customize/date-picker/wa-theme.css
+ */
+
+/* —— Token —— */
+.vc {
+  /* 亮色默认；暗色由 [data-vc-theme=dark] / html[data-theme=dark] 覆盖 */
+  --wa-vc-wash: color-mix(in srgb, var(--wa-color-primary) 12%, #fff);
+  --wa-vc-wash-strong: color-mix(in srgb, var(--wa-color-primary) 16%, #fff);
+  --wa-vc-range: color-mix(in srgb, var(--wa-color-primary) 12%, #fff);
+  --wa-vc-range-text: var(--wa-color-text, #1d2129);
+
+  --vc-bg: var(--wa-color-surface, #fff);
+  --vc-color: var(--wa-color-text, #1d2129);
+  --vc-focus-outline-color: var(--wa-color-primary, #13c7c2);
+  --vc-header-color: var(--wa-color-text, #1d2129);
+  --vc-title-color: var(--wa-color-text, #1d2129);
+  --vc-title-color-disabled: var(--wa-color-muted, #86909c);
+  --vc-title-color-hover: var(--wa-color-primary, #13c7c2);
+  --vc-months-years-bg: var(--wa-color-surface, #fff);
+  --vc-months-years-color: var(--wa-color-text, #1d2129);
+  --vc-months-years-color-disabled: var(--wa-color-muted, #86909c);
+  --vc-months-years-bg-hover: var(--wa-vc-wash);
+  --vc-months-years-bg-selected: var(--wa-color-primary, #13c7c2);
+  --vc-months-years-color-selected: #fff;
+  --vc-months-years-color-hover: var(--wa-color-primary, #13c7c2);
+  --vc-week-day-color: var(--wa-color-muted, #86909c);
+  --vc-week-day-off-color: var(--wa-color-muted, #86909c);
+  --vc-week-day-color-hover: var(--wa-color-primary, #13c7c2);
+  --vc-week-day-off-color-hover: var(--wa-color-primary, #13c7c2);
+  --vc-date-bg: transparent;
+  --vc-date-color: var(--wa-color-text, #1d2129);
+  --vc-date-bg-hover: transparent;
+  --vc-date-color-hover: var(--wa-color-text, #1d2129);
+  --vc-date-today-bg: transparent;
+  --vc-date-today-color: var(--wa-color-text, #1d2129);
+  --vc-date-outside-color: var(--wa-color-muted, #c9cdd4);
+  --vc-date-disabled-color: var(--wa-color-muted, #c9cdd4);
+  --vc-date-hover-bg: var(--wa-vc-wash);
+  --vc-date-hover-edge-bg: var(--wa-color-primary, #13c7c2);
+  --vc-date-weekend-color: var(--wa-color-text, #1d2129);
+  --vc-date-weekend-bg-hover: var(--wa-vc-wash);
+  --vc-date-weekend-hover-bg: var(--wa-vc-wash);
+  --vc-date-weekend-hover-edge-bg: var(--wa-color-primary, #13c7c2);
+  /* 暗色上游默认 #0f172a，不写会变成「每月首格（周日非本月）」黑圆 */
+  --vc-date-weekend-outside-bg: transparent;
+  --vc-date-weekend-outside-bg-hover: var(--wa-vc-wash);
+  --vc-date-weekend-outside-hover-bg: var(--wa-vc-wash);
+  --vc-date-weekend-outside-color: var(--wa-color-muted, #c9cdd4);
+  --vc-date-weekend-outside-color-hover: var(--wa-color-muted, #86909c);
+  --vc-date-weekend-selected-bg: var(--wa-color-primary, #13c7c2);
+  --vc-date-weekend-selected-color: #fff;
+  --vc-date-selected-bg: var(--wa-color-primary, #13c7c2);
+  --vc-date-selected-color: #fff;
+  --vc-date-selected-outside-bg: color-mix(in srgb, var(--wa-color-primary) 55%, var(--wa-color-surface, #fff));
+  --vc-date-selected-outside-color: #fff;
+  --vc-date-range-middle-bg: var(--wa-vc-range);
+  --vc-date-range-middle-color: var(--wa-vc-range-text);
+  --vc-date-range-middle-weekend-bg: var(--wa-vc-range);
+  --vc-date-range-middle-weekend-color: var(--wa-vc-range-text);
+  --vc-date-range-middle-outside-bg: color-mix(in srgb, var(--wa-color-primary) 6%, transparent);
+  --vc-date-range-middle-outside-color: var(--wa-color-muted, #86909c);
+  --vc-time-border-color: var(--wa-color-border, #e5e6eb);
+  --vc-time-separator-color: var(--wa-color-border, #e5e6eb);
+  --vc-time-input-bg: var(--wa-color-fill-1, #f2f3f5);
+  --vc-time-input-color: var(--wa-color-text, #1d2129);
+  --vc-time-input-bg-hover: var(--wa-color-fill-2, #e5e6eb);
+  --vc-time-keeping-color: var(--wa-color-muted, #86909c);
+  --vc-time-keeping-color-hover: var(--wa-color-text, #1d2129);
+  --vc-time-range-bg: var(--wa-color-fill-1, #f2f3f5);
+  --vc-time-range-track-color: var(--wa-color-primary, #13c7c2);
+  --vc-time-range-thumb-border: var(--wa-color-primary, #13c7c2);
+  --vc-time-range-thumb-border-hover: var(--wa-color-primary-strong, #0fa19c);
+  --vc-time-range-thumb-bg: #fff;
+  --vc-date-popup-bg: var(--wa-color-surface, #fff);
+  --vc-date-popup-color: var(--wa-color-text, #1d2129);
+  --vc-date-range-tooltip-bg: var(--wa-color-text, #1d2129);
+  --vc-date-range-tooltip-color: #fff;
+  --vc-collapse-color: var(--wa-color-muted, #86909c);
+
+  box-sizing: border-box;
+  min-width: 288px;
+  padding: 0 !important; /* 盖住上游 [data-vc=calendar] padding:1rem，避免与 header 双边距叠出不对称 */
+  font-family: var(--wa-font-sans, inherit);
+  font-size: 13px;
+  line-height: 1.5715;
+  border: 1px solid var(--wa-color-border, #e5e6eb);
+  border-radius: 4px;
+  overflow: hidden;
+  z-index: 1200;
+}
+
+.vc[data-vc-input] {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* —— Header：Arco 式左右按钮组 + 居中标题 —— */
+.vc .vc-header,
+.vc [data-vc="header"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+/* 单月：与双月 controls 同一套左右成组，保证 « » 距面板左右边等宽 */
+.vc .vc-header .wa-vc-nav-group,
+.vc [data-vc="header"] .wa-vc-nav-group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.vc .vc-header__content,
+.vc [data-vc-header="content"] {
+  display: inline-flex;
+  flex: 1 1 auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0 !important; /* 清上游 content 的 1rem 左右 pad，免挤偏标题与侧钮视觉对称 */
+  white-space: nowrap;
+}
+
+/* 标题：年在前、月在后 →「2026 - 12」（仅改 content 内顺序，不动箭头） */
+.vc .vc-header__content .vc-year,
+.vc .vc-header__content button.vc-year,
+.vc .vc-header__content button[data-vc="year"],
+.vc .vc-header__content .vc-month,
+.vc .vc-header__content button.vc-month,
+.vc .vc-header__content button[data-vc="month"] {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--wa-color-text, #1d2129);
+  font-family: var(--wa-font-sans, inherit);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.vc .vc-header__content .vc-year,
+.vc .vc-header__content button.vc-year,
+.vc .vc-header__content button[data-vc="year"] {
+  order: 1;
+}
+
+.vc .vc-header__content .vc-year::after,
+.vc .vc-header__content button.vc-year::after,
+.vc .vc-header__content button[data-vc="year"]::after {
+  content: "-";
+  display: inline-block;
+  padding: 0 3px;
+  color: var(--wa-color-text, #1d2129);
+  font-weight: 500;
+}
+
+.vc .vc-header__content .vc-month,
+.vc .vc-header__content button.vc-month,
+.vc .vc-header__content button[data-vc="month"] {
+  order: 2;
+}
+
+.vc .vc-year:hover,
+.vc .vc-month:hover,
+.vc button.vc-year:hover,
+.vc button.vc-month:hover {
+  color: var(--wa-color-primary, #13c7c2);
+}
+
+/*
+ * 翻页钮：小圆角方框 + 描边，SVG 箭头（非圆形）
+ */
+.vc .vc-arrow,
+.vc button[data-vc-arrow],
+.vc .wa-vc-nav {
+  box-sizing: border-box;
+  position: relative;
+  flex: 0 0 22px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important; /* 间距交给 .wa-vc-nav-group gap，避免首尾 margin 造成左右不对称观感 */
+  padding: 0 !important;
+  border: 1px solid var(--wa-color-border, #e5e6eb) !important;
+  border-radius: 2px !important;
+  background-color: var(--wa-color-surface, #fff) !important;
+  background-image: none !important;
+  color: var(--wa-color-muted, #4e5969) !important;
+  font-size: 0 !important;
+  line-height: 22px !important;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+
+.vc .vc-arrow:before,
+.vc button[data-vc-arrow]:before,
+.vc .wa-vc-nav:before {
+  content: none !important;
+  display: none !important;
+}
+
+.vc .vc-arrow:after,
+.vc button[data-vc-arrow]:after,
+.vc .wa-vc-nav:after {
+  content: "" !important;
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background-color: currentColor !important;
+  background-image: none !important;
+  transform: none !important;
+  text-indent: 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Arco IconLeft / IconRight */
+.vc .vc-arrow_prev:after,
+.vc button[data-vc-arrow="prev"]:after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M31 36L19 24l12-12' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M31 36L19 24l12-12' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.vc .vc-arrow_next:after,
+.vc button[data-vc-arrow="next"]:after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M19 12l12 12-12 12' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M19 12l12 12-12 12' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Arco IconDoubleLeft / IconDoubleRight（年翻页 / 年面板） */
+.vc .wa-vc-nav--year-prev:after,
+.vc[data-vc-type="year"] .vc-arrow_prev:after,
+.vc[data-vc-type="year"] button[data-vc-arrow="prev"]:after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M24 36L12 24l12-12M36 36L24 24l12-12' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M24 36L12 24l12-12M36 36L24 24l12-12' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.vc .wa-vc-nav--year-next:after,
+.vc[data-vc-type="year"] .vc-arrow_next:after,
+.vc[data-vc-type="year"] button[data-vc-arrow="next"]:after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M12 12l12 12-12 12M24 12l12 12-12 12' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M12 12l12 12-12 12M24 12l12 12-12 12' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.vc .vc-arrow:hover,
+.vc .vc-arrow:active,
+.vc button[data-vc-arrow]:hover,
+.vc button[data-vc-arrow]:active,
+.vc .wa-vc-nav:hover,
+.vc .wa-vc-nav:active,
+.vc .wa-vc-nav.is-armed {
+  background-color: var(--wa-vc-wash) !important;
+  border-color: var(--wa-color-primary, #13c7c2) !important;
+  color: var(--wa-color-primary, #13c7c2) !important;
+}
+
+/* 盖掉官方 focus-visible 描边，避免点翻页钮时闪一圈主色 */
+.vc .wa-vc-nav:focus,
+.vc .wa-vc-nav:focus-visible,
+.vc .vc-arrow:focus,
+.vc .vc-arrow:focus-visible,
+.vc button[data-vc-arrow]:focus,
+.vc button[data-vc-arrow]:focus-visible,
+.vc[data-vc="calendar"] .vc-arrow:focus-visible,
+.vc[data-vc="calendar"] button[data-vc-arrow]:focus-visible,
+.vc[data-vc="calendar"] .wa-vc-nav:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* 双月：导航条与 header 同高同内边距，避免钮贴顶 */
+.vc .vc-controls,
+.vc [data-vc="controls"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px;
+  min-height: 44px;
+  height: auto;
+  padding: 12px 16px 10px; /* 与单月 header 左右 16 对齐 */
+  pointer-events: none;
+}
+
+.vc .vc-controls .wa-vc-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.vc .vc-controls .vc-arrow,
+.vc .vc-controls .wa-vc-nav,
+.vc [data-vc="controls"] .vc-arrow,
+.vc [data-vc="controls"] .wa-vc-nav {
+  pointer-events: auto;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+/* 双月顶栏：外侧给导航留位，内侧收紧，去掉两月标题中间大缝 */
+.vc[data-vc-type="multiple"] .vc-header,
+.vc[data-vc-type="multiple"] [data-vc="header"] {
+  position: relative;
+}
+
+.vc[data-vc-type="multiple"] .vc-column:first-child .vc-header,
+.vc[data-vc-type="multiple"] [data-vc="column"]:first-child [data-vc="header"] {
+  /* 16 pad + 两枚 22 钮 + 4 gap ≈ 64，给绝对层 controls 留位 */
+  padding-left: 64px;
+  padding-right: 8px;
+}
+
+.vc[data-vc-type="multiple"] .vc-column:last-child .vc-header,
+.vc[data-vc-type="multiple"] [data-vc="column"]:last-child [data-vc="header"] {
+  padding-left: 8px;
+  padding-right: 64px;
+}
+
+.vc[data-vc-type="multiple"] .vc-column:first-child .vc-week,
+.vc[data-vc-type="multiple"] .vc-column:first-child .vc-dates,
+.vc[data-vc-type="multiple"] [data-vc="column"]:first-child [data-vc="week"],
+.vc[data-vc-type="multiple"] [data-vc="column"]:first-child [data-vc="dates"] {
+  padding-right: 8px !important;
+}
+
+.vc[data-vc-type="multiple"] .vc-column:last-child .vc-week,
+.vc[data-vc-type="multiple"] .vc-column:last-child .vc-dates,
+.vc[data-vc-type="multiple"] [data-vc="column"]:last-child [data-vc="week"],
+.vc[data-vc-type="multiple"] [data-vc="column"]:last-child [data-vc="dates"] {
+  padding-left: 8px !important;
+}
+
+/* —— Week / Dates：星期列与日格同宽对齐 —— */
+.vc .vc-wrapper,
+.vc [data-vc="wrapper"],
+.vc .vc-content,
+.vc [data-vc="content"] {
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+}
+
+/* 有周数列时：左周数 + 右历，顶对齐 */
+.vc .vc-wrapper:has(.vc-week-numbers, [data-vc="week-numbers"]),
+.vc [data-vc="wrapper"]:has(.vc-week-numbers, [data-vc="week-numbers"]) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+}
+
+.vc .vc-wrapper:has(.vc-week-numbers, [data-vc="week-numbers"]) .vc-content,
+.vc [data-vc="wrapper"]:has(.vc-week-numbers, [data-vc="week-numbers"]) [data-vc="content"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.vc .vc-week,
+.vc [data-vc="week"],
+.vc [data-vc-dates="row"],
+.vc .vc-dates__row {
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  column-gap: 0 !important;
+}
+
+.vc .vc-week,
+.vc [data-vc="week"] {
+  padding: 2px 16px 0 !important;
+}
+
+.vc .vc-week__day,
+.vc .vc-week__day-btn,
+.vc [data-vc-week-day],
+.vc [data-vc-week-day-btn] {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--wa-color-muted, #86909c);
+  font-size: 13px !important;
+  font-weight: 400;
+  line-height: 1 !important;
+  text-align: center;
+}
+
+/* —— 周数列（与日行同高 32 + 行距 4；# 行同星期行 28） —— */
+.vc {
+  --vc-week-numbers-title-color: var(--wa-color-muted, #86909c);
+  --vc-week-number-color: var(--wa-color-muted, #86909c);
+  --vc-week-number-color-hover: var(--wa-color-primary, #13c7c2);
+}
+
+.vc .vc-week-numbers,
+.vc [data-vc="week-numbers"] {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 32px;
+  width: 32px;
+  padding: 2px 0 10px 8px !important;
+  margin: 0 !important;
+}
+
+.vc .vc-week-numbers__title,
+.vc [data-vc-week-numbers="title"] {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important; /* 清掉上游 margin-bottom:.375rem，否则与日行错位 */
+  padding: 0 !important;
+  color: var(--vc-week-numbers-title-color);
+  font-size: 12px !important;
+  font-weight: 500;
+  line-height: 1 !important;
+}
+
+.vc .vc-week-numbers__content,
+.vc [data-vc-week-numbers="content"] {
+  display: grid !important;
+  grid-auto-flow: row !important;
+  grid-auto-rows: 32px !important;
+  align-items: center !important;
+  justify-items: center !important;
+  row-gap: 4px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.vc .vc-week-number,
+.vc [data-vc-week-number] {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--vc-week-number-color);
+  font-size: 12px !important;
+  font-weight: 500;
+  line-height: 1 !important;
+  border-radius: 4px;
+}
+
+.vc .vc-week-number:hover,
+.vc [data-vc-week-number]:hover {
+  color: var(--vc-week-number-color-hover);
+  background: var(--wa-vc-wash);
+}
+
+.vc .vc-dates,
+.vc [data-vc="dates"] {
+  box-sizing: border-box;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  /* 6 行 × 32 + 5 × 4 gap + 底 padding；翻月清空重绘时高度不塌，避免面板闪一下。
+     align-content:start 把多余高度留在底部，勿拉伸日行，否则周数列（固定 32）会错位。 */
+  min-height: calc(6 * 32px + 5 * 4px + 10px) !important;
+  align-content: start !important;
+  padding: 0 16px 10px !important;
+  margin: 0 !important;
+  row-gap: 4px !important;
+  column-gap: 0 !important;
+}
+
+/* 有周数列时收紧日格左内边距，避免与 # 列脱节 */
+.vc .vc-wrapper:has(.vc-week-numbers, [data-vc="week-numbers"]) .vc-week,
+.vc .vc-wrapper:has(.vc-week-numbers, [data-vc="week-numbers"]) .vc-dates,
+.vc [data-vc="wrapper"]:has(.vc-week-numbers, [data-vc="week-numbers"]) [data-vc="week"],
+.vc [data-vc="wrapper"]:has(.vc-week-numbers, [data-vc="week-numbers"]) [data-vc="dates"] {
+  padding-left: 4px !important;
+}
+
+/* —— Day cell：28 圆钮 + 范围色带（Arco 连续条） —— */
+.vc .vc-date,
+.vc [data-vc-date] {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.vc .vc-date__btn,
+.vc [data-vc-date-btn] {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box !important;
+  flex: 0 0 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent;
+  color: var(--wa-color-text, #1d2129);
+  font-family: var(--wa-font-sans, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1 !important;
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.vc .vc-date:hover .vc-date__btn,
+.vc [data-vc-date]:hover [data-vc-date-btn] {
+  border-radius: 50% !important;
+  background: var(--wa-vc-wash) !important;
+  color: var(--wa-color-primary, #13c7c2) !important;
+}
+
+/* 今天：底部主色圆点 */
+.vc .vc-date[data-vc-date-today] .vc-date__btn,
+.vc [data-vc-date][data-vc-date-today] [data-vc-date-btn] {
+  font-weight: 500;
+  background: transparent;
+  color: var(--wa-color-text, #1d2129);
+}
+
+.vc .vc-date[data-vc-date-today]::after,
+.vc [data-vc-date][data-vc-date-today]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  z-index: 2;
+  display: block;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--wa-color-primary, #13c7c2);
+  pointer-events: none;
+}
+
+.vc .vc-date[data-vc-date-today][data-vc-date-selected]::after,
+.vc [data-vc-date][data-vc-date-today][data-vc-date-selected]::after {
+  background: #fff;
+}
+
+/* 单日 / 起止选中：正圆（排除 middle，中间走色带） */
+.vc .vc-date[data-vc-date-selected]:not([data-vc-date-selected="middle"]) .vc-date__btn,
+.vc [data-vc-date][data-vc-date-selected]:not([data-vc-date-selected="middle"]) [data-vc-date-btn] {
+  width: 28px !important;
+  max-width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: var(--wa-color-primary, #13c7c2);
+  color: #fff;
+}
+
+.vc .vc-date[data-vc-date-selected]:not([data-vc-date-selected="middle"]):hover .vc-date__btn,
+.vc [data-vc-date][data-vc-date-selected]:not([data-vc-date-selected="middle"]):hover [data-vc-date-btn] {
+  background: var(--wa-vc-wash-strong) !important;
+  color: var(--wa-color-primary, #13c7c2) !important;
+}
+
+/*
+ * 范围色带：仅选中态（selected）；选择过程 hover 预览不画带。
+ * 中间铺满；起止半格接到圆心，外侧不露，实心圆盖住重叠。
+ */
+.vc [data-vc-date][data-vc-date-selected="middle"]::before,
+.vc [data-vc-date][data-vc-date-selected="first"]::before,
+.vc [data-vc-date][data-vc-date-selected="last"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  z-index: 0;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 0;
+  background: var(--wa-vc-range);
+  pointer-events: none;
+}
+
+.vc [data-vc-date][data-vc-date-selected="middle"]::before {
+  left: 0;
+  right: 0;
+}
+
+.vc [data-vc-date][data-vc-date-selected="first"]::before {
+  left: 50%;
+  right: 0;
+}
+
+.vc [data-vc-date][data-vc-date-selected="last"]::before {
+  left: 0;
+  right: 50%;
+}
+
+.vc [data-vc-date][data-vc-date-selected="first"][data-vc-date-selected="last"]::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 选择中 hover 预览：不起色带 */
+.vc [data-vc-date][data-vc-date-hover="middle"]::before,
+.vc [data-vc-date][data-vc-date-hover="first"]::before,
+.vc [data-vc-date][data-vc-date-hover="last"]::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 中间日：透明钮，只靠色带 */
+.vc [data-vc-date][data-vc-date-selected="middle"] [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-hover="middle"] [data-vc-date-btn] {
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  max-width: 28px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--wa-vc-range-text) !important;
+}
+
+.vc [data-vc-date][data-vc-date-selected="middle"]:hover [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-hover="middle"] [data-vc-date-btn] {
+  background: transparent !important;
+  color: var(--wa-vc-range-text) !important;
+}
+
+/* 起止 / 悬停预览端点：主色圆盖住半格色带 */
+.vc [data-vc-date][data-vc-date-selected="first"] [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-hover="first"] [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-selected="last"] [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-hover="last"] [data-vc-date-btn] {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  max-width: 28px !important;
+  border-radius: 50% !important;
+  background: var(--wa-color-primary, #13c7c2) !important;
+  color: #fff !important;
+}
+
+.vc [data-vc-date][data-vc-date-selected="first"]:hover [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-selected="last"]:hover [data-vc-date-btn] {
+  background: var(--wa-vc-wash-strong) !important;
+  color: var(--wa-color-primary, #13c7c2) !important;
+}
+
+/* 普通悬停：主色字；未悬停保持正文色（排除非本月，避免盖住弱化色） */
+.vc [data-vc-date]:not([data-vc-date-selected]):not([data-vc-date-hover="first"]):not([data-vc-date-hover="last"]):not([data-vc-date-month="prev"]):not([data-vc-date-month="next"]) [data-vc-date-btn] {
+  color: var(--wa-color-text, #1d2129);
+}
+
+.vc [data-vc-date]:not([data-vc-date-selected]):not([data-vc-date-hover="first"]):not([data-vc-date-hover="last"]):not([data-vc-date-month="prev"]):not([data-vc-date-month="next"]):hover [data-vc-date-btn] {
+  color: var(--wa-color-primary, #13c7c2) !important;
+}
+
+/* 非本月弱化：勿盖住起止选中 / 端点预览（否则主色圆上仍是浅灰字） */
+.vc [data-vc-date][data-vc-date-month="prev"]:not([data-vc-date-selected]):not([data-vc-date-hover="first"]):not([data-vc-date-hover="last"]) [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-month="next"]:not([data-vc-date-selected]):not([data-vc-date-hover="first"]):not([data-vc-date-hover="last"]) [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-disabled] [data-vc-date-btn] {
+  color: var(--wa-color-muted, #c9cdd4) !important;
+  font-weight: 400 !important;
+}
+
+.vc [data-vc-date][data-vc-date-month="prev"]:not([data-vc-date-selected]):not([data-vc-date-hover="first"]):not([data-vc-date-hover="last"]):hover [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-month="next"]:not([data-vc-date-selected]):not([data-vc-date-hover="first"]):not([data-vc-date-hover="last"]):hover [data-vc-date-btn] {
+  color: var(--wa-color-muted, #86909c) !important;
+}
+
+/* 跨月日 = 起止选中 / 端点预览：强制白字 */
+.vc [data-vc-date][data-vc-date-month="prev"][data-vc-date-selected]:not([data-vc-date-selected="middle"]) [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-month="next"][data-vc-date-selected]:not([data-vc-date-selected="middle"]) [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-month="prev"][data-vc-date-hover="first"] [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-month="next"][data-vc-date-hover="first"] [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-month="prev"][data-vc-date-hover="last"] [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-month="next"][data-vc-date-hover="last"] [data-vc-date-btn] {
+  color: #fff !important;
+}
+
+.vc [data-vc-date][data-vc-date-month="prev"][data-vc-date-selected]:not([data-vc-date-selected="middle"]):hover [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-month="next"][data-vc-date-selected]:not([data-vc-date-selected="middle"]):hover [data-vc-date-btn] {
+  color: var(--wa-color-primary, #13c7c2) !important;
+}
+
+/* 跨月日在范围中间：与本月 middle 同色，避免色带上过浅 */
+.vc [data-vc-date][data-vc-date-selected="middle"][data-vc-date-month="prev"] [data-vc-date-btn],
+.vc [data-vc-date][data-vc-date-selected="middle"][data-vc-date-month="next"] [data-vc-date-btn] {
+  color: var(--wa-vc-range-text) !important;
+}
+
+/* —— 月/年面板 —— */
+.vc[data-vc-type="year"] .vc-month,
+.vc[data-vc-type="year"] .vc-header__content .vc-month,
+.vc[data-vc-type="month"] .vc-header__content .vc-month,
+.vc[data-vc-type="year"] .vc-header__content [data-vc="month"],
+.vc[data-vc-type="month"] .vc-header__content [data-vc="month"] {
+  display: none !important;
+}
+
+.vc[data-vc-type="year"] .vc-header__content .vc-year::after,
+.vc[data-vc-type="month"] .vc-header__content .vc-year::after {
+  content: none !important;
+}
+
+/* 年选择：头上「2019 ~ 2033」仅展示，点击会反复切视图抖动 */
+.vc[data-vc-type="year"] .vc-header__content .vc-year,
+.vc[data-vc-type="year"] .vc-header__content button.vc-year,
+.vc[data-vc-type="year"] .vc-header__content button[data-vc="year"],
+.vc[data-vc-type="year"] .vc-header__content [data-vc="year"] {
+  pointer-events: none !important;
+  cursor: default !important;
+  color: var(--wa-color-text, #1d2129) !important;
+}
+
+/* 年面板用官方箭头；隐藏注入的 «»，避免切回日视图时 JS 晚一拍导致闪 */
+.vc[data-vc-type="year"] .wa-vc-nav {
+  display: none !important;
+}
+
+.vc .vc-months,
+.vc .vc-years,
+.vc [data-vc="months"],
+.vc [data-vc="years"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 10px 12px 14px !important;
+  margin: 0 !important;
+  row-gap: 10px !important;
+}
+
+.vc[data-vc-type="month"] .vc-wrapper,
+.vc[data-vc-type="year"] .vc-wrapper,
+.vc[data-vc-type="month"] .vc-content,
+.vc[data-vc-type="year"] .vc-content,
+.vc[data-vc-type="month"] [data-vc="wrapper"],
+.vc[data-vc-type="year"] [data-vc="wrapper"],
+.vc[data-vc-type="month"] [data-vc="content"],
+.vc[data-vc-type="year"] [data-vc="content"] {
+  padding: 0 8px 6px !important;
+}
+
+/* 月视图注入的年翻页与官方 header 横排 */
+.vc[data-vc-type="month"] .vc-header,
+.vc[data-vc-type="month"] [data-vc="header"] {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vc[data-vc-type="month"] .vc-header .wa-vc-nav {
+  flex: 0 0 22px;
+}
+
+.vc .vc-months__month,
+.vc .vc-years__year,
+.vc [data-vc-months-month],
+.vc [data-vc-years-year] {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  border-radius: 2px !important;
+  font-family: var(--wa-font-sans, inherit) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  line-height: 28px !important;
+  text-align: center;
+}
+
+/* 横排真正负责列间距；以前 gap:0 会把年份挤成一团 */
+.vc .vc-months__row,
+.vc .vc-years__row,
+.vc [data-vc-months="row"],
+.vc [data-vc-years="row"] {
+  width: 100% !important;
+  column-gap: 10px !important;
+  row-gap: 0 !important;
+  gap: 0 10px !important;
+}
+
+/* 月/年：悬停主色字；选中悬停浅底+主色字 */
+.vc .vc-months__month:hover,
+.vc .vc-years__year:hover,
+.vc [data-vc-months-month]:hover,
+.vc [data-vc-years-year]:hover {
+  background: var(--wa-vc-wash) !important;
+  color: var(--wa-color-primary, #13c7c2) !important;
+}
+
+.vc .vc-months__month[data-vc-months-month-selected],
+.vc .vc-years__year[data-vc-years-year-selected],
+.vc [data-vc-months-month][data-vc-months-month-selected],
+.vc [data-vc-years-year][data-vc-years-year-selected],
+.vc [data-vc-months-month][aria-selected="true"],
+.vc [data-vc-years-year][aria-selected="true"] {
+  background: var(--wa-color-primary, #13c7c2) !important;
+  color: #fff !important;
+}
+
+.vc .vc-months__month[data-vc-months-month-selected]:hover,
+.vc .vc-years__year[data-vc-years-year-selected]:hover,
+.vc [data-vc-months-month][data-vc-months-month-selected]:hover,
+.vc [data-vc-years-year][data-vc-years-year-selected]:hover,
+.vc [data-vc-months-month][aria-selected="true"]:hover,
+.vc [data-vc-years-year][aria-selected="true"]:hover {
+  background: var(--wa-vc-wash-strong) !important;
+  color: var(--wa-color-primary, #13c7c2) !important;
+}
+
+/* —— 底部「今天」 —— */
+.vc .wa-vc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 4px 12px 8px;
+  border-top: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+.vc .wa-vc-footer__today {
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--wa-color-primary, #13c7c2);
+  font-family: var(--wa-font-sans, inherit);
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.vc .wa-vc-footer__today:hover {
+  background: var(--wa-vc-wash);
+}
+
+.vc .wa-vc-footer__today:focus,
+.vc .wa-vc-footer__today:focus-visible {
+  outline: none;
+}
+
+/* —— DateTime：左日历 + 右时分（截图3）；侧栏高度跟左侧对齐 —— */
+.vc.wa-vc--datetime {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 440px;
+  width: max-content;
+}
+
+.vc.wa-vc--datetime .wa-vc-datetime-body {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  padding-right: 148px;
+  min-height: 0;
+}
+
+.vc.wa-vc--datetime .wa-vc-datetime-main {
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 左头栏与右「选择时间」同高，底部分割线对齐 */
+.vc.wa-vc--datetime .wa-vc-datetime-main .vc-header,
+.vc.wa-vc--datetime .wa-vc-datetime-main [data-vc="header"] {
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 0 12px;
+}
+
+/* 绝对铺满左栏高度，避免分钟列表把整面板撑高 */
+.vc.wa-vc--datetime .wa-vc-datetime-side {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 148px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+.vc.wa-vc--datetime > .wa-vc-footer,
+.vc.wa-vc--datetime > .wa-vc-footer--datetime {
+  justify-content: space-between;
+  min-height: 0;
+  padding: 8px 12px;
+}
+
+.wa-vc-datetime-side__title {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 0 12px;
+  color: var(--wa-color-text, #1d2129);
+  font-family: var(--wa-font-sans, inherit);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  text-align: center;
+  border-bottom: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+.wa-vc-datetime-side__cols {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 外壳不滚；内层 .wa-time-panel__scroll 与 Time 面板同套原生滚动 */
+.wa-vc-datetime-side__col {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wa-vc-datetime-side__col .wa-time-panel__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: auto;
+  overscroll-behavior: contain;
+}
+
+.wa-vc-datetime-side__col:not(:last-child) {
+  border-right: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+.vc .wa-vc-footer__now,
+.vc .wa-vc-footer__ok,
+.wa-time-panel__now,
+.wa-time-panel__ok {
+  box-sizing: border-box;
+  min-width: 52px;
+  height: 28px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 2px;
+  font-family: var(--wa-font-sans, inherit);
+  font-size: 12px;
+  line-height: 26px;
+  cursor: pointer;
+}
+
+.vc .wa-vc-footer__now,
+.wa-time-panel__now {
+  border: 1px solid var(--wa-color-border, #e5e6eb);
+  background: var(--wa-color-surface, #fff);
+  color: var(--wa-color-text, #1d2129);
+}
+
+.vc .wa-vc-footer__now:hover,
+.wa-time-panel__now:hover {
+  border-color: var(--wa-color-primary, #13c7c2);
+  background: var(--wa-vc-wash);
+  color: var(--wa-color-primary, #13c7c2);
+}
+
+.vc .wa-vc-footer__ok,
+.wa-time-panel__ok {
+  border: 1px solid var(--wa-color-primary, #13c7c2);
+  background: var(--wa-color-primary, #13c7c2);
+  color: #fff;
+}
+
+.vc .wa-vc-footer__ok:hover:not(:disabled):not(.is-disabled),
+.wa-time-panel__ok:hover:not(:disabled):not(.is-disabled) {
+  background: var(--wa-color-primary-strong, #0fa19c);
+  border-color: var(--wa-color-primary-strong, #0fa19c);
+}
+
+.vc .wa-vc-footer__ok:disabled,
+.vc .wa-vc-footer__ok.is-disabled,
+.wa-time-panel__ok:disabled,
+.wa-time-panel__ok.is-disabled {
+  border-color: var(--wa-color-primary, #13c7c2);
+  background: var(--wa-color-primary, #13c7c2);
+  color: #fff;
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* —— DateTimeRange：双月 + 底部起止时间（截图4） —— */
+.vc.wa-vc--dtr {
+  min-width: 560px;
+}
+
+.vc.wa-vc--dtr .wa-vc-dtr-footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-top: 1px solid var(--wa-color-border, #e5e6eb);
+  font-family: var(--wa-font-sans, inherit);
+}
+
+.wa-vc-dtr-slot {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wa-vc-dtr-sep {
+  flex: 0 0 auto;
+  color: var(--wa-color-muted, #86909c);
+  font-size: 13px;
+  line-height: 22px;
+  user-select: none;
+}
+
+.wa-vc-dtr-slot__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--wa-color-text, #1d2129);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.wa-vc-dtr-slot__icon {
+  flex: 0 0 auto;
+  color: var(--wa-color-muted, #86909c);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.wa-vc-dtr-slot__date-text {
+  min-width: 0;
+}
+
+.wa-vc-dtr-slot__time {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--wa-color-text, #1d2129);
+  font-family: var(--wa-font-sans, inherit);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wa-vc-dtr-slot__time:hover {
+  color: var(--wa-color-primary, #13c7c2);
+}
+
+.wa-vc-dtr-ok {
+  margin-left: auto !important;
+}
+
+.wa-vc-dtr-pop {
+  position: absolute;
+  left: 12px;
+  bottom: calc(100% + 4px);
+  z-index: 5;
+  box-sizing: border-box;
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  background: var(--wa-color-surface, #fff);
+  border: 1px solid var(--wa-color-border, #e5e6eb);
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.wa-vc-dtr-pop[hidden] {
+  display: none !important;
+}
+
+.wa-vc-dtr-pop__title {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  color: var(--wa-color-text, #1d2129);
+  font-family: var(--wa-font-sans, inherit);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  text-align: center;
+  border-bottom: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+.wa-vc-dtr-pop__cols {
+  display: flex;
+  flex: 1 1 auto;
+  height: 196px;
+  overflow: hidden;
+}
+
+.wa-vc-dtr-pop .wa-time-panel__col {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.wa-vc-dtr-pop .wa-time-panel__col:not(:last-child) {
+  border-right: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+.wa-vc-dtr-pop__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 8px;
+  border-top: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+.wa-vc-dtr-pop__now,
+.wa-vc-dtr-pop__ok {
+  min-width: 52px;
+}
+
+/* —— 时间区 —— */
+.vc .vc-time,
+.vc [data-vc="time"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 12px 12px;
+  border-top: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+.vc.wa-vc--datetime .vc-time,
+.vc.wa-vc--datetime [data-vc="time"],
+.vc.wa-vc--dtr .vc-time,
+.vc.wa-vc--dtr [data-vc="time"] {
+  display: none !important;
+}
+
+.vc [data-vc-time-input],
+.vc input[data-vc-time-input] {
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— 仅时间：藏日历网格（旧 VCP 滑块兜底） —— */
+.vc.wa-vc--time .vc-header,
+.vc.wa-vc--time .vc-wrapper,
+.vc.wa-vc--time .wa-vc-footer,
+.vc.wa-vc--time [data-vc="header"],
+.vc.wa-vc--time [data-vc="wrapper"] {
+  display: none !important;
+}
+
+.vc.wa-vc--time {
+  min-width: 220px;
+}
+
+.vc.wa-vc--time .vc-time,
+.vc.wa-vc--time [data-vc="time"] {
+  border-top: 0;
+  padding: 12px 16px;
+}
+
+/* —— 时间面板（三列 + 此刻 / 确定；滚动条走 WA_OVERLAY_SCROLLBAR） —— */
+.wa-time-panel {
+  /* 挂 body，需自带 wash token（与 .vc 同步） */
+  --wa-vc-wash: color-mix(in srgb, var(--wa-color-primary) 12%, #fff);
+  --wa-vc-wash-strong: color-mix(in srgb, var(--wa-color-primary) 16%, #fff);
+  position: absolute;
+  z-index: 1200;
+  box-sizing: border-box;
+  width: 180px;
+  overflow: hidden;
+  background: var(--wa-color-surface, #fff);
+  border: 1px solid var(--wa-color-border, #e5e6eb);
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: var(--wa-font-sans, inherit);
+  font-size: 13px;
+  line-height: 1.5715;
+  color: var(--wa-color-text, #1d2129);
+}
+
+.wa-time-panel[hidden] {
+  display: none !important;
+}
+
+.wa-time-panel__cols {
+  display: flex;
+  height: 224px;
+  overflow: hidden;
+}
+
+.wa-time-panel__col {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+  overscroll-behavior: contain;
+}
+
+.wa-time-panel__col:not(:last-child) {
+  border-right: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+.wa-time-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0 8px;
+}
+
+.wa-time-panel__cell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: auto;
+  height: 24px;
+  min-height: 24px;
+  max-height: 24px;
+  margin: 0 4px 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  color: var(--wa-color-text, #1d2129);
+  font-family: var(--wa-font-sans, inherit);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wa-time-panel__cell:last-child {
+  margin-bottom: 0;
+}
+
+.wa-time-panel__cell:hover {
+  background: var(--wa-color-fill-2, #f2f3f5);
+  color: var(--wa-color-text, #1d2129);
+}
+
+.wa-time-panel__cell.is-active,
+.wa-time-panel__cell.is-active:hover {
+  height: 24px;
+  min-height: 24px;
+  max-height: 24px;
+  margin: 0 4px 2px;
+  background: var(--wa-vc-wash);
+  color: var(--wa-color-primary, #13c7c2);
+  font-weight: 500;
+}
+
+.wa-time-panel__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 8px;
+  border-top: 1px solid var(--wa-color-border, #e5e6eb);
+}
+
+/* 双月范围：去掉两月中间大缝 */
+.vc[data-vc-type="multiple"] {
+  min-width: 560px;
+}
+
+.vc[data-vc-type="multiple"] .vc-grid,
+.vc[data-vc-type="multiple"] [data-vc="grid"] {
+  gap: 0 !important;
+  column-gap: 0 !important;
+}
+
+.vc[data-vc-type="multiple"] .wa-vc-footer {
+  grid-column: 1 / -1;
+}
+
+/* 范围选择进入月/年面板：只留当前列，隐藏另一侧半透明日期列 */
+.vc[data-vc-type="month"],
+.vc[data-vc-type="year"] {
+  min-width: 288px !important;
+  width: max-content;
+}
+
+.vc[data-vc-type="month"] .vc-grid,
+.vc[data-vc-type="year"] .vc-grid,
+.vc[data-vc-type="month"] [data-vc="grid"],
+.vc[data-vc-type="year"] [data-vc="grid"] {
+  display: flex !important;
+  justify-content: center;
+}
+
+.vc[data-vc-type="month"] .vc-column:not(:has(.vc-months, [data-vc="months"])),
+.vc[data-vc-type="year"] .vc-column:not(:has(.vc-years, [data-vc="years"])),
+.vc[data-vc-type="month"] [data-vc="column"]:not(:has(.vc-months, [data-vc="months"])),
+.vc[data-vc-type="year"] [data-vc="column"]:not(:has(.vc-years, [data-vc="years"])),
+.vc[data-vc-type="month"] .vc-column.wa-vc-column--idle,
+.vc[data-vc-type="year"] .vc-column.wa-vc-column--idle {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .vc[data-vc-type="multiple"] {
+    min-width: 288px;
+  }
+}
+
+/* —— 暗色：避免 wash 混 #fff 发白；范围中间字可读 —— */
+.vc[data-vc-theme="dark"],
+html[data-theme="dark"] .vc {
+  --wa-vc-wash: color-mix(in srgb, var(--wa-color-primary) 22%, transparent);
+  --wa-vc-wash-strong: color-mix(in srgb, var(--wa-color-primary) 28%, transparent);
+  --wa-vc-range: color-mix(in srgb, var(--wa-color-primary) 26%, transparent);
+  --wa-vc-range-text: var(--wa-color-text, #e5e6eb);
+  --vc-date-bg: transparent;
+  --vc-date-bg-hover: transparent;
+  --vc-date-outside-color: var(--wa-color-muted, #6b7280);
+  --vc-date-weekend-outside-bg: transparent;
+  --vc-date-weekend-outside-bg-hover: var(--wa-vc-wash);
+  --vc-date-weekend-outside-hover-bg: var(--wa-vc-wash);
+  --vc-date-weekend-outside-color: var(--wa-color-muted, #6b7280);
+  --vc-date-selected-outside-bg: color-mix(in srgb, var(--wa-color-primary) 45%, var(--wa-color-surface, #1d2129));
+  --vc-week-numbers-title-color: var(--wa-color-muted, #86909c);
+  --vc-week-number-color: var(--wa-color-muted, #86909c);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* 盖住上游暗色 weekend+outside 的实心黑底 */
+.vc[data-vc-theme="dark"] [data-vc-date][data-vc-date-weekend][data-vc-date-month="prev"] [data-vc-date-btn],
+.vc[data-vc-theme="dark"] [data-vc-date][data-vc-date-weekend][data-vc-date-month="next"] [data-vc-date-btn],
+html[data-theme="dark"] .vc [data-vc-date][data-vc-date-weekend][data-vc-date-month="prev"] [data-vc-date-btn],
+html[data-theme="dark"] .vc [data-vc-date][data-vc-date-weekend][data-vc-date-month="next"] [data-vc-date-btn] {
+  background-color: transparent !important;
+}
+
+.vc[data-vc-theme="dark"] [data-vc-date][data-vc-date-weekend][data-vc-date-month="prev"]:hover [data-vc-date-btn],
+.vc[data-vc-theme="dark"] [data-vc-date][data-vc-date-weekend][data-vc-date-month="next"]:hover [data-vc-date-btn],
+html[data-theme="dark"] .vc [data-vc-date][data-vc-date-weekend][data-vc-date-month="prev"]:hover [data-vc-date-btn],
+html[data-theme="dark"] .vc [data-vc-date][data-vc-date-weekend][data-vc-date-month="next"]:hover [data-vc-date-btn] {
+  background-color: var(--wa-vc-wash) !important;
+}
+
+.vc[data-vc-theme="dark"] .vc-header__content .vc-year,
+.vc[data-vc-theme="dark"] .vc-header__content button[data-vc="year"],
+html[data-theme="dark"] .vc[data-vc-type="year"] .vc-header__content .vc-year,
+html[data-theme="dark"] .vc[data-vc-type="year"] .vc-header__content button[data-vc="year"] {
+  color: var(--wa-color-text, #e5e6eb) !important;
+}
+
+.vc[data-vc-theme="dark"] .vc-arrow,
+.vc[data-vc-theme="dark"] button[data-vc-arrow],
+.vc[data-vc-theme="dark"] .wa-vc-nav,
+html[data-theme="dark"] .vc .vc-arrow,
+html[data-theme="dark"] .vc button[data-vc-arrow],
+html[data-theme="dark"] .vc .wa-vc-nav {
+  background-color: var(--wa-color-surface, #1d2129) !important;
+  border-color: var(--wa-color-border, #3a3d45) !important;
+  color: var(--wa-color-muted, #c9cdd4) !important;
+}
+
+.vc[data-vc-theme="dark"] .vc-arrow:hover,
+.vc[data-vc-theme="dark"] .vc-arrow:active,
+.vc[data-vc-theme="dark"] button[data-vc-arrow]:hover,
+.vc[data-vc-theme="dark"] button[data-vc-arrow]:active,
+.vc[data-vc-theme="dark"] .wa-vc-nav:hover,
+.vc[data-vc-theme="dark"] .wa-vc-nav:active,
+.vc[data-vc-theme="dark"] .wa-vc-nav.is-armed,
+html[data-theme="dark"] .vc .vc-arrow:hover,
+html[data-theme="dark"] .vc .vc-arrow:active,
+html[data-theme="dark"] .vc button[data-vc-arrow]:hover,
+html[data-theme="dark"] .vc button[data-vc-arrow]:active,
+html[data-theme="dark"] .vc .wa-vc-nav:hover,
+html[data-theme="dark"] .vc .wa-vc-nav:active,
+html[data-theme="dark"] .vc .wa-vc-nav.is-armed {
+  background-color: var(--wa-vc-wash) !important;
+  border-color: var(--wa-color-primary, #13c7c2) !important;
+  color: var(--wa-color-primary, #13c7c2) !important;
+}
+
+html[data-theme="dark"] .wa-time-panel {
+  --wa-vc-wash: color-mix(in srgb, var(--wa-color-primary) 22%, transparent);
+  --wa-vc-wash-strong: color-mix(in srgb, var(--wa-color-primary) 28%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .wa-time-panel__cell:hover {
+  background: var(--wa-color-fill-2, #2a2d35);
+}
+
+html[data-theme="dark"] .wa-time-panel__now,
+.vc[data-vc-theme="dark"] .wa-vc-footer__now {
+  background: var(--wa-color-surface, #1d2129);
+  border-color: var(--wa-color-border, #3a3d45);
+  color: var(--wa-color-text, #e5e6eb);
+}
+
+/* 多选日：值过长省略，悬停 title 看全文 */
+.wa-field__input[data-wa-date="multiple"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

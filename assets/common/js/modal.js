@@ -125,6 +125,14 @@
           close(modal);
         });
       });
+      var body = modal.querySelector(".wa-modal__body");
+      if (
+        body &&
+        window.WA_OVERLAY_SCROLLBAR &&
+        typeof WA_OVERLAY_SCROLLBAR.bind === "function"
+      ) {
+        WA_OVERLAY_SCROLLBAR.bind(body);
+      }
     });
   }
 

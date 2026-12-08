@@ -1,11 +1,17 @@
 /**
  * 通用文本输入 .wa-field
  * - 清除钮在「有内容」时标记可显示；悬停/聚焦输入区时露出（多行文本不加清除钮）
- * - 多行：有 maxlength / data-wa-maxlength 时右下角显示字数统计
- * - WA_FIELD.bindClearable() / WA_FIELD.bindTextareaCount()
+ * - 字数：.wa-field--textarea / .wa-field--count 显示「n / max」
+ *   缺省：单行 DEFAULT_MAX_LENGTH=32，多行 DEFAULT_TEXTAREA_MAX=300
+ * - WA_FIELD.bindClearable() / WA_FIELD.bindTextareaCount()（后者含单行限长）
  */
 (function () {
   "use strict";
+
+  /** 单行 / 未声明时的默认字数上限 */
+  var DEFAULT_MAX_LENGTH = 32;
+  /** 多行未声明时的默认字数上限 */
+  var DEFAULT_TEXTAREA_MAX = 300;
 
   function syncClear(field) {
     if (!field) return;
@@ -84,37 +90,49 @@
     scope.querySelectorAll(".wa-field").forEach(bindField);
   }
 
-  function maxLengthOf(textarea) {
-    if (!textarea) return 0;
+  function maxLengthOf(el, fallback) {
+    if (!el) return 0;
     var raw =
-      textarea.getAttribute("maxlength") ||
-      textarea.getAttribute("data-wa-maxlength") ||
+      el.getAttribute("maxlength") ||
+      el.getAttribute("data-wa-maxlength") ||
       "";
     var n = parseInt(raw, 10);
-    return n > 0 ? n : 0;
+    if (n > 0) return n;
+    var def = fallback == null ? DEFAULT_MAX_LENGTH : fallback;
+    return def > 0 ? def : 0;
   }
 
-  function syncTextareaCount(field) {
+  function countInputOf(field) {
+    if (!field) return null;
+    return (
+      field.querySelector("textarea.wa-field__textarea, textarea") ||
+      field.querySelector("input.wa-field__input, input[data-wa-field-input]")
+    );
+  }
+
+  function syncFieldCount(field) {
     if (!field) return;
-    var textarea = field.querySelector("textarea.wa-field__textarea, textarea");
+    var input = countInputOf(field);
     var countEl = field.querySelector("[data-wa-field-count]");
-    if (!textarea || !countEl) return;
-    var max = maxLengthOf(textarea);
+    if (!input || !countEl) return;
+    var max = maxLengthOf(input);
     if (!max) return;
-    var n = String(textarea.value || "").length;
+    var n = String(input.value || "").length;
     countEl.textContent = n + " / " + max;
     countEl.classList.toggle("is-limit", n >= max);
   }
 
-  function bindTextareaCount(field) {
+  function bindFieldCount(field) {
     if (!field || field.getAttribute("data-wa-count-bound") === "1") return;
-    if (!field.classList.contains("wa-field--textarea")) return;
-    var textarea = field.querySelector("textarea.wa-field__textarea, textarea");
-    if (!textarea) return;
-    var max = maxLengthOf(textarea);
+    var isTextarea = field.classList.contains("wa-field--textarea");
+    var isSingle = field.classList.contains("wa-field--count");
+    if (!isTextarea && !isSingle) return;
+    var input = countInputOf(field);
+    if (!input) return;
+    var max = maxLengthOf(input, isTextarea ? DEFAULT_TEXTAREA_MAX : DEFAULT_MAX_LENGTH);
     if (!max) return;
-    if (!textarea.getAttribute("maxlength")) {
-      textarea.setAttribute("maxlength", String(max));
+    if (!input.getAttribute("maxlength")) {
+      input.setAttribute("maxlength", String(max));
     }
     var countEl = field.querySelector("[data-wa-field-count]");
     if (!countEl) {
@@ -125,31 +143,37 @@
       field.appendChild(countEl);
     }
     field.setAttribute("data-wa-count-bound", "1");
-    textarea.addEventListener("input", function () {
-      syncTextareaCount(field);
+    input.addEventListener("input", function () {
+      syncFieldCount(field);
     });
-    syncTextareaCount(field);
+    syncFieldCount(field);
   }
 
-  function bindTextareaCounts(root) {
+  function bindFieldCounts(root) {
     var scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll(".wa-field--textarea").forEach(bindTextareaCount);
+    scope
+      .querySelectorAll(".wa-field--textarea, .wa-field--count")
+      .forEach(bindFieldCount);
   }
 
   window.WA_FIELD = {
+    DEFAULT_MAX_LENGTH: DEFAULT_MAX_LENGTH,
+    DEFAULT_TEXTAREA_MAX: DEFAULT_TEXTAREA_MAX,
     bindClearable: bindClearable,
-    bindTextareaCount: bindTextareaCounts,
+    bindTextareaCount: bindFieldCounts,
+    bindFieldCount: bindFieldCounts,
     syncClear: syncClear,
-    syncTextareaCount: syncTextareaCount,
+    syncTextareaCount: syncFieldCount,
+    syncFieldCount: syncFieldCount,
   };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       bindClearable();
-      bindTextareaCounts();
+      bindFieldCounts();
     });
   } else {
     bindClearable();
-    bindTextareaCounts();
+    bindFieldCounts();
   }
 })();

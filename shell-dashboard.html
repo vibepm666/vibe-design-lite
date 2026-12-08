@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="./assets/common/css/global.css" />
   <link rel="stylesheet" href="./assets/common/css/chrome.css" />
   <link rel="stylesheet" href="./assets/common/css/components.css" />
+  <link rel="stylesheet" href="./assets/customize/date-picker/vanilla-calendar-pro/vanilla-calendar-pro.css" />
+  <link rel="stylesheet" href="./assets/customize/date-picker/wa-theme.css" />
   <link rel="stylesheet" href="./css/shell.css" />
   <script src="./assets/common/js/shell-boot.js"></script>
   <link rel="stylesheet" href="./css/shell-dashboard.css" />
@@ -63,8 +65,10 @@
                 <input
                   class="wa-field__input"
                   id="dash-date-start"
-                  type="date"
+                  type="text"
                   value="2026-11-15"
+                  placeholder="开始日期"
+                  data-wa-date
                   data-wa-field-input
                   data-dash-date-start
                 />
@@ -76,8 +80,10 @@
                 <input
                   class="wa-field__input"
                   id="dash-date-end"
-                  type="date"
+                  type="text"
                   value="2026-11-21"
+                  placeholder="结束日期"
+                  data-wa-date
                   data-wa-field-input
                   data-dash-date-end
                 />
@@ -680,10 +686,13 @@
   </div>
 
   <script src="./assets/common/js/message.js"></script>
-  <script src="./assets/common/js/confirm.js"></script>
-  <script src="./assets/common/js/field.js"></script>
+  <script src="./assets/common/js/confirm.js"></script>  <script src="./assets/common/js/field.js"></script>
+  <script src="./assets/common/js/overlay-scrollbar.js"></script>
   <script src="./assets/common/js/combo.js"></script>
   <script src="./assets/common/js/page-loading.js"></script>
+  <script src="./assets/common/js/tip-place.js"></script>
+  <script src="./assets/customize/date-picker/vanilla-calendar-pro/vanilla-calendar-pro.js"></script>
+  <script src="./assets/customize/date-picker/date-picker.js"></script>
   <script src="./assets/common/js/app-shell.js"></script>
   <script src="./js/shell.js"></script>
   <script src="./js/shell-dashboard.js"></script>

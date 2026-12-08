@@ -34,7 +34,9 @@
     var left = end ? r.right - w : r.left;
     if (left + w > window.innerWidth - 8) left = Math.max(8, window.innerWidth - w - 8);
     if (left < 8) left = 8;
-    menu.style.top = Math.round(r.bottom + 12) + "px";
+    /* 与下拉框 / 多选面板一致：触发器与菜单间距 4px */
+    var gap = 4;
+    menu.style.top = Math.round(r.bottom + gap) + "px";
     menu.style.left = Math.round(left) + "px";
   }
 
@@ -51,6 +53,17 @@
     var trigger = root.querySelector("[data-wa-dropdown-trigger]");
     var menu = getMenu(root);
     if (!trigger || !menu) return;
+    if (open) {
+      if (window.WA_COMBO && typeof window.WA_COMBO.closeAll === "function") {
+        window.WA_COMBO.closeAll();
+      }
+      if (window.WA_MULTI && typeof window.WA_MULTI.closeAll === "function") {
+        window.WA_MULTI.closeAll();
+      }
+      if (window.WA_CASCADER && typeof window.WA_CASCADER.closeAll === "function") {
+        window.WA_CASCADER.closeAll();
+      }
+    }
     root.classList.toggle("is-open", open);
     trigger.setAttribute("aria-expanded", open ? "true" : "false");
     menu.hidden = !open;

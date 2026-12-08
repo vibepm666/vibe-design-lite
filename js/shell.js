@@ -428,7 +428,7 @@
       '<i class="fa-solid fa-magnifying-glass wa-field__icon" aria-hidden="true"></i>' +
       '<input class="wa-field__input" type="text" placeholder="搜索页面" data-page-search-input data-wa-field-input autocomplete="off" aria-label="搜索页面" />' +
       '<button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">' +
-      '<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>' +
+      '<i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>' +
       "</div>" +
       '<div class="wa-page-search-list" role="listbox" data-page-search-list></div>' +
       '<div class="wa-page-search-footer">' +

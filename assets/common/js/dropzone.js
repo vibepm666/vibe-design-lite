@@ -293,7 +293,7 @@
       btn.className = "wa-dropzone-list__remove";
       btn.setAttribute("data-wa-dropzone-remove", String(i));
       btn.setAttribute("aria-label", "移除 " + file.name);
-      btn.innerHTML = '<i class="fa-light fa-xmark" aria-hidden="true"></i>';
+      btn.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
 
       li.appendChild(icon);
       li.appendChild(meta);

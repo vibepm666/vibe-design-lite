@@ -35,6 +35,28 @@
     return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
   }
 
+  function setDateInputValue(el, value) {
+    if (!el) return;
+    el.value = value;
+    if (window.WA_DATEPICKER && typeof window.WA_DATEPICKER.syncSelected === "function") {
+      window.WA_DATEPICKER.syncSelected(el);
+    }
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function applyDateBounds(el, bounds) {
+    if (!el) return;
+    if (window.WA_DATEPICKER && typeof window.WA_DATEPICKER.setBounds === "function") {
+      window.WA_DATEPICKER.setBounds(el, bounds);
+      return;
+    }
+    if (bounds.min) el.setAttribute("min", bounds.min);
+    else el.removeAttribute("min");
+    if (bounds.max) el.setAttribute("max", bounds.max);
+    else el.removeAttribute("max");
+  }
+
   function formatAxis(d) {
     return pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
   }
@@ -76,12 +98,16 @@
     var start = parseDateInput(dashDateStart && dashDateStart.value);
     var end = parseDateInput(dashDateEnd && dashDateEnd.value);
     if (dashDateStart) {
-      dashDateStart.setAttribute("max", end ? formatDateInput(minDate(end, startOfToday())) : today);
+      applyDateBounds(dashDateStart, {
+        max: end ? formatDateInput(minDate(end, startOfToday())) : today,
+        min: "",
+      });
     }
     if (dashDateEnd) {
-      dashDateEnd.setAttribute("max", today);
-      if (start) dashDateEnd.setAttribute("min", formatDateInput(start));
-      else dashDateEnd.removeAttribute("min");
+      applyDateBounds(dashDateEnd, {
+        max: today,
+        min: start ? formatDateInput(start) : "",
+      });
     }
   }
 
@@ -93,17 +119,17 @@
     var changed = false;
     if (end && end.getTime() > today.getTime()) {
       end = today;
-      dashDateEnd.value = formatDateInput(end);
+      setDateInputValue(dashDateEnd, formatDateInput(end));
       changed = true;
     }
     if (start && start.getTime() > today.getTime()) {
       start = today;
-      dashDateStart.value = formatDateInput(start);
+      setDateInputValue(dashDateStart, formatDateInput(start));
       changed = true;
     }
     if (start && end && start.getTime() > end.getTime()) {
       start = end;
-      dashDateStart.value = formatDateInput(start);
+      setDateInputValue(dashDateStart, formatDateInput(start));
       changed = true;
     }
     syncDateLimits();
@@ -482,8 +508,8 @@
       start = end;
       end = swap;
       dashRangeSilent = true;
-      dashDateStart.value = formatDateInput(start);
-      dashDateEnd.value = formatDateInput(end);
+      setDateInputValue(dashDateStart, formatDateInput(start));
+      setDateInputValue(dashDateEnd, formatDateInput(end));
       syncDateLimits();
       dashRangeSilent = false;
     }
@@ -567,8 +593,8 @@
     var start = new Date(end.getFullYear(), end.getMonth(), end.getDate());
     start.setDate(start.getDate() - (presetDays(key) - 1));
     dashRangeSilent = true;
-    dashDateStart.value = formatDateInput(start);
-    dashDateEnd.value = formatDateInput(end);
+    setDateInputValue(dashDateStart, formatDateInput(start));
+    setDateInputValue(dashDateEnd, formatDateInput(end));
     syncDateLimits();
     dashRangeSilent = false;
     setRangePreset(key);
@@ -663,8 +689,8 @@
     var start = new Date(end.getFullYear(), end.getMonth(), end.getDate());
     start.setDate(start.getDate() - (presetDays(key) - 1));
     dashRangeSilent = true;
-    if (dashDateStart) dashDateStart.value = formatDateInput(start);
-    if (dashDateEnd) dashDateEnd.value = formatDateInput(end);
+    setDateInputValue(dashDateStart, formatDateInput(start));
+    setDateInputValue(dashDateEnd, formatDateInput(end));
     syncDateLimits();
     setRangePreset(key);
     dashRangeSilent = false;

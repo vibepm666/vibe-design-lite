@@ -196,87 +196,31 @@
     }, 1000);
   }
 
+  function otpRoot(kind) {
+    return document.querySelector("[data-otp=\"" + kind + "\"]");
+  }
+
   function readOtp(kind) {
-    var root = document.querySelector("[data-otp=\"" + kind + "\"]");
+    var root = otpRoot(kind);
     if (!root) return "";
-    var cells = root.querySelectorAll(".wa-otp__cell");
-    var out = "";
-    for (var i = 0; i < cells.length; i += 1) {
-      out += String(cells[i].value || "").replace(/\D/g, "").slice(0, 1);
-    }
-    var hidden = document.getElementById(kind + "-code");
-    if (hidden) hidden.value = out;
-    return out;
+    if (window.WA_OTP && typeof WA_OTP.read === "function") return WA_OTP.read(root);
+    return "";
   }
 
-  function fillOtp(kind, digits) {
-    var root = document.querySelector("[data-otp=\"" + kind + "\"]");
-    if (!root) return;
-    var cells = root.querySelectorAll(".wa-otp__cell");
-    var chars = String(digits || "").replace(/\D/g, "").slice(0, cells.length);
-    for (var i = 0; i < cells.length; i += 1) {
-      cells[i].value = chars.charAt(i) || "";
-    }
-    readOtp(kind);
+  /* 交互走公共 otp.js；登录页只补校验错误清除 */
+  if (window.WA_OTP && typeof WA_OTP.bind === "function") {
+    WA_OTP.bind();
   }
-
-  function bindOtp(kind) {
-    var root = document.querySelector("[data-otp=\"" + kind + "\"]");
+  ["forget", "register"].forEach(function (kind) {
+    var root = otpRoot(kind);
     if (!root) return;
-    var cells = Array.prototype.slice.call(root.querySelectorAll(".wa-otp__cell"));
-
-    cells.forEach(function (cell, index) {
-      cell.addEventListener("input", function () {
-        var v = String(cell.value || "").replace(/\D/g, "");
-        if (v.length > 1) {
-          fillOtp(kind, (readOtp(kind).slice(0, index) + v).slice(0, 6));
-          var next = Math.min(index + v.length, cells.length - 1);
-          cells[next].focus();
-        } else {
-          cell.value = v.slice(0, 1);
-          readOtp(kind);
-          if (v && index < cells.length - 1) cells[index + 1].focus();
-        }
-        clearFieldError(kind, "code");
-      });
-
-      cell.addEventListener("keydown", function (e) {
-        if (e.key === "Backspace" && !cell.value && index > 0) {
-          cells[index - 1].focus();
-          cells[index - 1].value = "";
-          readOtp(kind);
-          e.preventDefault();
-        }
-        if (e.key === "ArrowLeft" && index > 0) {
-          cells[index - 1].focus();
-          e.preventDefault();
-        }
-        if (e.key === "ArrowRight" && index < cells.length - 1) {
-          cells[index + 1].focus();
-          e.preventDefault();
-        }
-      });
-
-      cell.addEventListener("paste", function (e) {
-        e.preventDefault();
-        var text = "";
-        try {
-          text = (e.clipboardData || window.clipboardData).getData("text") || "";
-        } catch (err) {}
-        fillOtp(kind, text);
-        var len = String(text || "").replace(/\D/g, "").length;
-        cells[Math.min(Math.max(len, 1), cells.length) - 1].focus();
-        clearFieldError(kind, "code");
-      });
-
-      cell.addEventListener("focus", function () {
-        cell.select();
-      });
+    root.addEventListener("input", function () {
+      clearFieldError(kind, "code");
     });
-  }
-
-  bindOtp("forget");
-  bindOtp("register");
+    root.addEventListener("paste", function () {
+      clearFieldError(kind, "code");
+    });
+  });
 
   document.querySelectorAll("[data-send-code]").forEach(function (btn) {
     btn.addEventListener("click", function () {

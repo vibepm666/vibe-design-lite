@@ -117,15 +117,15 @@
           </div>
           <div class="wa-form-item" data-forget-field="code">
             <label class="wa-label" id="forget-code-label">验证码 <span class="wa-req" aria-hidden="true">*</span></label>
-            <div class="wa-otp" data-otp="forget" role="group" aria-labelledby="forget-code-label">
+            <div class="wa-otp wa-otp--fluid" data-wa-otp data-otp="forget" role="group" aria-labelledby="forget-code-label">
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 1 位" autocomplete="one-time-code" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位" />
+              <input type="hidden" id="forget-code" data-wa-otp-input value="" />
             </div>
-            <input type="hidden" id="forget-code" value="" />
             <p class="wa-field__error" data-forget-error="code">请输入验证码</p>
           </div>
           <div class="wa-form-item" data-forget-field="password">
@@ -184,15 +184,15 @@
           </div>
           <div class="wa-form-item" data-register-field="code">
             <label class="wa-label" id="register-code-label">验证码 <span class="wa-req" aria-hidden="true">*</span></label>
-            <div class="wa-otp" data-otp="register" role="group" aria-labelledby="register-code-label">
+            <div class="wa-otp wa-otp--fluid" data-wa-otp data-otp="register" role="group" aria-labelledby="register-code-label">
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 1 位" autocomplete="one-time-code" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位" />
               <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位" />
+              <input type="hidden" id="register-code" data-wa-otp-input value="" />
             </div>
-            <input type="hidden" id="register-code" value="" />
             <p class="wa-field__error" data-register-error="code">请输入验证码</p>
           </div>
           <div class="wa-form-item" data-register-field="password">
@@ -223,6 +223,7 @@
 
   <script src="./assets/common/js/message.js"></script>
   <script src="./assets/common/js/field.js"></script>
+  <script src="./assets/common/js/otp.js"></script>
   <script src="./js/login.js"></script>
 </body>
 </html>

@@ -13,6 +13,8 @@
 }
 
 .wa-kit__card {
+  position: relative;
+  z-index: 1;
   padding: 22px 24px 24px;
   background: var(--wa-color-glass);
   border: 1px solid var(--wa-color-glass-border, var(--wa-color-border-1));
@@ -22,14 +24,29 @@
   box-shadow: var(--wa-shadow-card, var(--wa-shadow-soft));
 }
 
-/* spotlight 给每张卡同级 stacking；下拉/combo/tooltip 展开时抬高，避免被下一张卡盖住 */
+/*
+ * 展开层抬高，避免被下一张卡盖住。
+ * 仅「气泡朝下」的 tip / tooltip / 下拉等需要抬卡；朝上的 tip 在卡内展开，避免无谓抬 z-index 导致阴影闪一下。
+ */
 .wa-kit__card:has(.wa-dropdown.is-open),
 .wa-kit__card:has(.wa-field--select.is-open),
 .wa-kit__card:has(.wa-combo__trigger[aria-expanded="true"]),
-.wa-kit__card:has(.wa-tooltip:hover),
-.wa-kit__card:has(.wa-tooltip:focus-within),
-.wa-kit__card:has(.wa-tooltip:focus-visible) {
+.wa-kit__card:has(.wa-tip--below:hover),
+.wa-kit__card:has(.wa-tip--below:focus-visible),
+.wa-kit__card:has(.wa-tooltip--below:hover),
+.wa-kit__card:has(.wa-tooltip--below:focus-within),
+.wa-kit__card:has(.wa-tooltip--below:focus-visible) {
   z-index: 8;
+}
+
+/* 同卡内：气泡朝下时抬高所在块，避免被下方选项组等盖住 */
+.wa-kit__block:has(.wa-tip--below:hover),
+.wa-kit__block:has(.wa-tip--below:focus-visible),
+.wa-kit__block:has(.wa-tooltip--below:hover),
+.wa-kit__block:has(.wa-tooltip--below:focus-within),
+.wa-kit__block:has(.wa-tooltip--below:focus-visible) {
+  position: relative;
+  z-index: 6;
 }
 
 .wa-kit__head {
@@ -74,11 +91,72 @@
   gap: 10px 12px;
 }
 
+.wa-kit__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+  color: var(--wa-color-text-secondary, var(--wa-color-muted));
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.wa-kit__hint > .wa-label__tip {
+  flex: 0 0 auto;
+  order: -1;
+}
+
+.wa-kit__tip-demos {
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.wa-kit__card:has(.wa-tooltip--right:hover),
+.wa-kit__card:has(.wa-tooltip--right:focus-within),
+.wa-kit__card:has(.wa-tooltip--right:focus-visible) {
+  z-index: 8;
+}
+
+.wa-kit__block:has(.wa-tooltip--right:hover),
+.wa-kit__block:has(.wa-tooltip--right:focus-within),
+.wa-kit__block:has(.wa-tooltip--right:focus-visible),
+.wa-kit__block:has(.wa-tip--right:hover),
+.wa-kit__block:has(.wa-tip--right:focus-visible) {
+  position: relative;
+  z-index: 6;
+}
+
+.wa-kit__card:has(.wa-tip--right:hover),
+.wa-kit__card:has(.wa-tip--right:focus-visible) {
+  z-index: 8;
+}
+
+.wa-kit__row + .wa-kit__row {
+  margin-top: 14px;
+}
+
 .wa-kit__form {
   max-width: none;
   display: grid;
-  gap: 16px;
+  /* 行距 / 列距对齐 shell-form__grid */
+  gap: 20px 24px;
   grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.wa-kit__form-pair,
+.wa-kit__form-triple {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 20px 24px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .wa-kit__form-triple {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media (min-width: 800px) {
@@ -86,11 +164,19 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .wa-kit__form .wa-form-item:has(.wa-dropzone),
-  .wa-kit__form .wa-form-item:has(.wa-slider),
-  .wa-kit__form .wa-form-item:has(.wa-field--textarea),
-  .wa-kit__form .wa-kit__choice,
-  .wa-kit__form .wa-form__actions {
+  .wa-kit__form-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wa-kit__form-triple {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .wa-kit__form > .wa-form-item:has(.wa-dropzone),
+  .wa-kit__form > .wa-form-item:has(.wa-slider),
+  .wa-kit__form > .wa-form-item:has(.wa-field--textarea),
+  .wa-kit__form > .wa-kit__choice,
+  .wa-kit__form > .wa-form__actions {
     grid-column: 1 / -1;
   }
 }
@@ -233,3 +319,4 @@
   }
 
 }
+

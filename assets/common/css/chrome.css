@@ -516,14 +516,17 @@ html[data-theme="dark"] .wa-nav--card.is-scrolled {
 }
 
 .wa-btn--sm {
+  /* 须同时覆盖 .wa-btn 的 height（默认 = --wa-field-h），仅改 min-height 无效 */
   min-height: 32px;
+  height: 32px;
   padding: 0 12px;
   font-size: 13px;
 }
 
 .wa-btn--lg {
-  min-height: 44px;
-  height: 44px;
+  /* 须高于 --wa-field-h（现为 44px），否则与默认同高 */
+  min-height: 52px;
+  height: 52px;
   padding: 0 20px;
   font-size: 15px;
   border-radius: 8px;

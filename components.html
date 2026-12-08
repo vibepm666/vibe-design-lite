@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="./assets/common/css/chrome.css" />
   <link rel="stylesheet" href="./assets/common/css/components.css" />
   <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./assets/customize/date-picker/vanilla-calendar-pro/vanilla-calendar-pro.css" />
+  <link rel="stylesheet" href="./assets/customize/date-picker/wa-theme.css" />
   <link rel="icon" href="./assets/images/logo.svg" type="image/svg+xml">
 </head>
 <body id="top" class="wa-landing-cover">
@@ -290,32 +292,90 @@
             <article class="wa-kit__card" id="kit-tags">
               <header class="wa-kit__head">
                 <h3>常用标签</h3>
-                <span>标签 · 徽章 · 选项组 · 工具提示</span>
+                <span>标签 · 徽章 · 可关闭 · 选项组 · 状态 · 徽标</span>
               </header>
               <div class="wa-kit__block">
-                <p class="wa-kit__label">标签 · 徽章 · 工具提示</p>
+                <p class="wa-kit__label">标签 · 徽章</p>
                 <div class="wa-kit__row">
-                  <span class="wa-chip"><i class="fa-solid fa-tag" aria-hidden="true"></i> 中性标签</span>
                   <span class="wa-chip wa-chip--accent"><i class="fa-solid fa-star" aria-hidden="true"></i> 强调标签</span>
                   <span class="wa-chip wa-chip--marked"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 信息标签</span>
-                  <span class="wa-badge wa-badge--outline">v1.0</span>
-                  <span class="wa-badge wa-badge--accent"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PRO</span>
-                  <span class="wa-tooltip" tabindex="0" aria-label="悬停或聚焦时显示说明">
-                    ?
-                    <span class="wa-tooltip__bubble" role="tooltip">
-                      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                      悬停或聚焦时显示说明
-                    </span>
+                  <span class="wa-chip"><i class="fa-solid fa-tag" aria-hidden="true"></i> 中性标签</span>
+                  <span class="wa-badge wa-badge--accent"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span class="wa-chip__label">PRO</span></span>
+                  <span class="wa-badge wa-badge--marked"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span class="wa-chip__label">信息</span></span>
+                  <span class="wa-badge wa-badge--outline"><span class="wa-chip__label">v1.0</span></span>
+                </div>
+              </div>
+              <div class="wa-kit__block">
+                <p class="wa-kit__label">可关闭标签</p>
+                <div class="wa-kit__row" data-wa-chip-closable>
+                  <span class="wa-chip wa-chip--accent wa-chip--closable">
+                    <span class="wa-chip__label">强调标签</span>
+                    <button type="button" class="wa-chip__close" aria-label="移除强调标签">
+                      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                  </span>
+                  <span class="wa-chip wa-chip--marked wa-chip--closable">
+                    <span class="wa-chip__label">信息标签</span>
+                    <button type="button" class="wa-chip__close" aria-label="移除信息标签">
+                      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                  </span>
+                  <span class="wa-chip wa-chip--closable">
+                    <span class="wa-chip__label">默认标签</span>
+                    <button type="button" class="wa-chip__close" aria-label="移除默认标签">
+                      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
                   </span>
                 </div>
               </div>
               <div class="wa-kit__block">
-                <p class="wa-kit__label">选项组</p>
+                <p class="wa-kit__label">选项组 · 中性</p>
+                <div class="wa-chip-group wa-chip-group--neutral" data-wa-chip-group role="radiogroup" aria-label="中性筛选">
+                  <button type="button" class="wa-chip wa-chip--option is-active" role="radio" aria-checked="true">全部</button>
+                  <button type="button" class="wa-chip wa-chip--option" role="radio" aria-checked="false">草稿</button>
+                  <button type="button" class="wa-chip wa-chip--option" role="radio" aria-checked="false">进行中</button>
+                  <button type="button" class="wa-chip wa-chip--option" role="radio" aria-checked="false">已完成</button>
+                </div>
+              </div>
+              <div class="wa-kit__block">
+                <p class="wa-kit__label">选项组 · 强调</p>
                 <div class="wa-chip-group" data-wa-chip-group role="radiogroup" aria-label="状态筛选">
                   <button type="button" class="wa-chip wa-chip--option wa-chip--accent is-active" role="radio" aria-checked="true">草稿箱</button>
                   <button type="button" class="wa-chip wa-chip--option wa-chip--marked" role="radio" aria-checked="false">审阅中</button>
                   <button type="button" class="wa-chip wa-chip--option wa-chip--marked" role="radio" aria-checked="false">已发布</button>
                   <button type="button" class="wa-chip wa-chip--option wa-chip--marked" role="radio" aria-checked="false">已归档</button>
+                </div>
+              </div>
+              <div class="wa-kit__block">
+                <p class="wa-kit__label">状态标签</p>
+                <div class="wa-kit__row">
+                  <span class="wa-badge wa-badge--run">进行中</span>
+                  <span class="wa-badge wa-badge--ok">已完成</span>
+                  <span class="wa-badge wa-badge--warn">待审核</span>
+                  <span class="wa-badge wa-badge--fail">已驳回</span>
+                  <span class="wa-badge wa-badge--muted">已停用</span>
+                  <span class="wa-badge wa-badge--info">已同步</span>
+                </div>
+              </div>
+              <div class="wa-kit__block">
+                <p class="wa-kit__label">徽标</p>
+                <div class="wa-kit__row wa-kit__tip-demos">
+                  <span class="wa-mark-host" aria-label="通知 8 条">
+                    <span class="wa-mark-host__box"><i class="fa-regular fa-bell" aria-hidden="true"></i></span>
+                    <span class="wa-mark">8</span>
+                  </span>
+                  <span class="wa-mark-host" aria-label="消息 99 条">
+                    <span class="wa-mark-host__box"><i class="fa-regular fa-comment" aria-hidden="true"></i></span>
+                    <span class="wa-mark">99</span>
+                  </span>
+                  <span class="wa-mark-host" aria-label="消息 999 条以上">
+                    <span class="wa-mark-host__box wa-mark-host__box--text">消息</span>
+                    <span class="wa-mark">999+</span>
+                  </span>
+                  <span class="wa-mark-host" aria-label="有新通知">
+                    <span class="wa-mark-host__box"><i class="fa-regular fa-bell" aria-hidden="true"></i></span>
+                    <span class="wa-mark wa-mark--dot"></span>
+                  </span>
                 </div>
               </div>
             </article>
@@ -399,54 +459,744 @@
             <article class="wa-kit__card" id="kit-forms">
               <header class="wa-kit__head">
                 <h3>表单组件</h3>
-                <span>上传 · 输入框 · 下拉 · 多选 / 单选 · 开关 · 提交校验</span>
+                <span>输入 · 下拉 / 级联 · 日期 · 上传 · 评分 / 开关</span>
               </header>
               <form class="wa-form wa-kit__form" id="kit-form" novalidate>
-                <div class="wa-form-item" data-validate="required" data-error="请输入姓名">
-                  <label class="wa-label" for="kit-name">姓名 <span class="wa-req">*</span></label>
-                  <div class="wa-field wa-field--icon">
-                    <i class="fa-solid fa-user wa-field__icon" aria-hidden="true"></i>
-                    <input class="wa-field__input" id="kit-name" name="name" type="text" placeholder="请输入姓名" value="" autocomplete="off" data-wa-field-input />
-                    <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item" data-validate="required" data-error="请填写输入框">
+                    <div class="wa-label-row">
+                      <label class="wa-label" for="kit-name">默认输入框 <span class="wa-req">*</span></label>
+                      <button
+                        type="button"
+                        class="wa-label__tip wa-tip wa-tip--above wa-tip--arrow-left"
+                        data-wa-tip-static
+                        aria-label="聚焦且有内容时显示清空按钮"
+                      >
+                        <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                        <span class="wa-tip__bubble" role="tooltip">
+                          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                          <span>聚焦且有内容时显示清空按钮</span>
+                        </span>
+                      </button>
+                    </div>
+                    <div class="wa-field">
+                      <input class="wa-field__input" id="kit-name" name="name" type="text" maxlength="32" placeholder="请输入内容" value="" autocomplete="off" data-wa-field-input />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
+                    </div>
+                    <p class="wa-field__error" role="alert"></p>
                   </div>
-                  <p class="wa-field__hint">聚焦且有内容时显示清空按钮</p>
-                  <p class="wa-field__error" role="alert"></p>
-                </div>
-                <div class="wa-form-item" data-validate="email" data-error="请输入有效的邮箱地址">
-                  <label class="wa-label" for="kit-email">邮箱 <span class="wa-req">*</span></label>
-                  <div class="wa-field">
-                    <input class="wa-field__input" id="kit-email" name="email" type="email" placeholder="name@example.com" value="" autocomplete="off" data-wa-field-input />
-                    <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                  <div class="wa-form-item" data-validate="email" data-error="请输入有效的邮箱地址">
+                    <label class="wa-label" for="kit-email">图标输入框 <span class="wa-req">*</span></label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-solid fa-envelope wa-field__icon" aria-hidden="true"></i>
+                      <input class="wa-field__input" id="kit-email" name="email" type="email" maxlength="32" placeholder="name@example.com" value="" autocomplete="off" data-wa-field-input />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
+                    </div>
+                    <p class="wa-field__error" role="alert"></p>
                   </div>
-                  <p class="wa-field__error" role="alert"></p>
                 </div>
-                <div class="wa-form-item">
-                  <label class="wa-label" for="kit-role">角色</label>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-tags">标签输入框</label>
+                    <div
+                      class="wa-field"
+                      id="kit-tags"
+                      data-wa-input-tag
+                      data-wa-input-tag-value="运营,投放"
+                      data-wa-input-tag-default="运营,投放"
+                      data-placeholder="回车添加标签"
+                      name="tags"
+                    ></div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-number">数字输入框</label>
+                    <div class="wa-field wa-field--number" data-wa-number>
+                      <input
+                        class="wa-field__input"
+                        id="kit-number"
+                        name="quantity"
+                        type="number"
+                        min="0"
+                        max="99999999"
+                        step="1"
+                        maxlength="8"
+                        data-wa-maxlength="8"
+                        value="1200"
+                        data-wa-field-input
+                        data-wa-number-input
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-autocomplete">自动完成</label>
+                    <div
+                      class="wa-field"
+                      data-wa-autocomplete
+                      data-wa-autocomplete-options='["春季会员日方案","新品上市传播","达人种草合作","社群裂变活动","周年庆直播专场","沉睡用户召回"]'
+                    >
+                      <input
+                        class="wa-field__input"
+                        id="kit-autocomplete"
+                        name="autocomplete"
+                        type="text"
+                        maxlength="32"
+                        placeholder="输入计划关键词"
+                        value=""
+                        autocomplete="off"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-limited">字数显示</label>
+                    <div class="wa-field wa-field--count">
+                      <input
+                        class="wa-field__input"
+                        id="kit-limited"
+                        name="limited"
+                        type="text"
+                        maxlength="32"
+                        placeholder="最多 32 字"
+                        value=""
+                        autocomplete="off"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-mention">提及输入框</label>
+                    <div
+                      class="wa-field"
+                      data-wa-mention
+                      data-wa-mention-options='["小林","阿哲","米米","老周","Cindy","阿杰"]'
+                    >
+                      <input
+                        class="wa-field__input"
+                        id="kit-mention"
+                        name="mention"
+                        type="text"
+                        maxlength="32"
+                        placeholder="输入 @ 选择协作人"
+                        value=""
+                        autocomplete="off"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <div class="wa-form-item" data-validate="otp" data-error="请输入 6 位验证码">
+                    <div class="wa-label-row">
+                      <label class="wa-label" id="kit-otp-label">验证码输入 <span class="wa-req">*</span></label>
+                      <button
+                        type="button"
+                        class="wa-label__tip wa-tip wa-tip--above wa-tip--arrow-left"
+                        data-wa-tip-static
+                        aria-label="六位数字，支持粘贴整段；须从左往右依次填写"
+                      >
+                        <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                        <span class="wa-tip__bubble" role="tooltip">
+                          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                          <span>六位数字，支持粘贴整段；须从左往右依次填写</span>
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      class="wa-otp"
+                      id="kit-otp"
+                      data-wa-otp
+                      data-otp="kit"
+                      role="group"
+                      aria-labelledby="kit-otp-label"
+                    >
+                      <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 1 位" autocomplete="one-time-code" />
+                      <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位" />
+                      <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位" />
+                      <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位" />
+                      <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位" />
+                      <input class="wa-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位" />
+                    </div>
+                    <input type="hidden" id="kit-code" name="code" data-wa-otp-input value="" />
+                    <p class="wa-field__error" role="alert"></p>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-search">搜索输入框</label>
+                    <div class="wa-field wa-field--suffix">
+                      <input
+                        class="wa-field__input"
+                        id="kit-search"
+                        name="keyword"
+                        type="search"
+                        maxlength="32"
+                        placeholder="输入搜索关键词"
+                        value=""
+                        autocomplete="off"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
+                      <button
+                        type="button"
+                        class="wa-field__suffix-icon"
+                        id="kit-search-trigger"
+                        data-kit-search-trigger
+                        data-kit-search-input="#kit-search"
+                        aria-label="搜索"
+                      >
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-amount">后缀输入框</label>
+                    <div class="wa-field wa-field--append">
+                      <input
+                        class="wa-field__input"
+                        id="kit-amount"
+                        name="amount"
+                        type="text"
+                        inputmode="decimal"
+                        maxlength="8"
+                        placeholder="请输入金额"
+                        value="1280"
+                        autocomplete="off"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
+                      <span class="wa-field__append">元</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item" data-validate="required" data-error="请填写完整数值范围">
+                    <label class="wa-label" id="kit-num-range-label">数值范围 <span class="wa-req">*</span></label>
+                    <div class="wa-input-group" role="group" aria-labelledby="kit-num-range-label">
+                      <div class="wa-field wa-input-group__field">
+                        <label class="wa-sr-only" for="kit-range-start">开始数值</label>
+                        <input
+                          class="wa-field__input"
+                          id="kit-range-start"
+                          name="rangeStart"
+                          type="text"
+                          inputmode="decimal"
+                          maxlength="16"
+                          placeholder="开始数值"
+                          value=""
+                          autocomplete="off"
+                          data-wa-field-input
+                        />
+                        <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                          <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                      <span class="wa-input-group__sep" aria-hidden="true">~</span>
+                      <div class="wa-field wa-input-group__field">
+                        <label class="wa-sr-only" for="kit-range-end">结束数值</label>
+                        <input
+                          class="wa-field__input"
+                          id="kit-range-end"
+                          name="rangeEnd"
+                          type="text"
+                          inputmode="decimal"
+                          maxlength="16"
+                          placeholder="结束数值"
+                          value=""
+                          autocomplete="off"
+                          data-wa-field-input
+                        />
+                        <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                          <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <p class="wa-field__error" role="alert"></p>
+                  </div>
+                  <div class="wa-form-item" data-validate="required" data-error="请填写完整电话">
+                    <label class="wa-label" id="kit-phone-group-label">电话组合 <span class="wa-req">*</span></label>
+                    <div
+                      class="wa-input-group wa-input-group--phone"
+                      role="group"
+                      aria-labelledby="kit-phone-group-label"
+                    >
+                      <div class="wa-field wa-input-group__field wa-input-group__code">
+                        <label class="wa-sr-only" for="kit-area-code">区号</label>
+                        <input
+                          class="wa-field__input"
+                          id="kit-area-code"
+                          name="areaCode"
+                          type="text"
+                          inputmode="tel"
+                          maxlength="8"
+                          placeholder="区号"
+                          value=""
+                          autocomplete="tel-area-code"
+                          data-wa-field-input
+                        />
+                        <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                          <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                      <div class="wa-field wa-input-group__field wa-input-group__number">
+                        <label class="wa-sr-only" for="kit-phone">电话号码</label>
+                        <input
+                          class="wa-field__input"
+                          id="kit-phone"
+                          name="phone"
+                          type="tel"
+                          inputmode="tel"
+                          maxlength="20"
+                          placeholder="电话号码"
+                          value=""
+                          autocomplete="tel-national"
+                          data-wa-field-input
+                        />
+                        <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                          <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <p class="wa-field__error" role="alert"></p>
+                  </div>
+                </div>
+                <div class="wa-form-item" data-validate="required" data-error="请选择角色">
+                  <label class="wa-label" for="kit-role">单选下拉框 <span class="wa-req">*</span></label>
                   <div class="wa-field wa-field--select">
                     <select class="wa-field__select" id="kit-role" name="role" data-wa-combo>
                       <option value="" selected disabled>请选择</option>
                       <option value="pm">产品经理</option>
-                      <option value="design">设计师</option>
-                      <option value="dev">前端开发</option>
+                      <option value="design">UI 设计师</option>
+                      <option value="frontend">前端工程师</option>
+                      <option value="backend">后端工程师</option>
+                      <option value="qa">测试工程师</option>
+                      <option value="ops">运营经理</option>
+                      <option value="sales">客户成功</option>
                     </select>
                   </div>
+                  <p class="wa-field__error" role="alert"></p>
                 </div>
-                <div class="wa-form-item">
-                  <label class="wa-label" for="kit-phone">手机号</label>
-                  <div class="wa-field wa-field--icon">
-                    <i class="fa-solid fa-mobile-screen wa-field__icon" aria-hidden="true"></i>
-                    <input class="wa-field__input" id="kit-phone" name="phone" type="tel" placeholder="请输入手机号" value="13800138000" autocomplete="off" data-wa-field-input />
-                    <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                <div class="wa-form-item" data-validate="required" data-error="请至少选择一个行业">
+                  <label class="wa-label" for="kit-platforms">多选下拉框 <span class="wa-req">*</span></label>
+                  <div class="wa-field wa-field--select wa-field--multi">
+                    <select
+                      class="wa-field__select"
+                      id="kit-platforms"
+                      name="platforms"
+                      multiple
+                      data-wa-multi
+                      data-wa-multi-max-tag="4"
+                      data-placeholder="请选择"
+                    >
+                      <option value="ecommerce" selected>电商零售</option>
+                      <option value="saas" selected>企业服务</option>
+                      <option value="fintech" selected>金融科技</option>
+                      <option value="health">医疗健康</option>
+                      <option value="edu">在线教育</option>
+                      <option value="consumer">消费品牌</option>
+                      <option value="industrial">工业制造</option>
+                    </select>
+                  </div>
+                  <p class="wa-field__error" role="alert"></p>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item" data-validate="required" data-error="请选择地区">
+                    <label class="wa-label" id="kit-cascader-label" for="kit-cascader">级联选择 <span class="wa-req">*</span></label>
+                    <div
+                      class="wa-field"
+                      id="kit-cascader"
+                      data-wa-cascader
+                      data-wa-cascader-value='["east","hangzhou","xihu"]'
+                      data-wa-cascader-default='["east","hangzhou","xihu"]'
+                      data-placeholder="请选择"
+                      name="regionCity"
+                      aria-labelledby="kit-cascader-label"
+                    ></div>
+                    <p class="wa-field__error" role="alert"></p>
+                  </div>
+                  <div class="wa-form-item">
+                    <div class="wa-label-row">
+                      <label class="wa-label" for="kit-color">颜色选择器</label>
+                      <button
+                        type="button"
+                        class="wa-label__tip wa-tip wa-tip--above wa-tip--arrow-left"
+                        data-wa-tip-static
+                        aria-label="点击色块打开选择器，支持实色与渐变"
+                      >
+                        <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                        <span class="wa-tip__bubble" role="tooltip">
+                          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                          <span>点击色块打开选择器，支持实色与渐变</span>
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      class="wa-field"
+                      id="kit-color"
+                      data-wa-color
+                      data-wa-color-gradient
+                      data-wa-color-value="#13c7c2"
+                      role="group"
+                      aria-label="颜色选择器"
+                    ></div>
                   </div>
                 </div>
-                <div class="wa-form-item">
-                  <label class="wa-label" for="kit-note">备注</label>
+                <p class="wa-kit__label" style="margin-top: 8px">原生时间组件（浏览器自带组件）</p>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item" data-validate="required" data-error="请选择日期时间">
+                    <label class="wa-label" for="kit-datetime">原生日期时间 <span class="wa-req">*</span></label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-datetime"
+                        name="datetime"
+                        type="datetime-local"
+                        value=""
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <p class="wa-field__error" role="alert"></p>
+                  </div>
+                  <div
+                    class="wa-form-item"
+                    data-validate="required"
+                    data-error="请选择完整日期范围"
+                    data-error-range="结束日期不能早于开始日期"
+                  >
+                    <label class="wa-label" id="kit-date-range-label">原生日期范围 <span class="wa-req">*</span></label>
+                    <div class="wa-date-range" role="group" aria-labelledby="kit-date-range-label">
+                      <div class="wa-field wa-field--icon wa-date-range__field">
+                        <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                        <label class="wa-sr-only" for="kit-date-start">开始日期</label>
+                        <input
+                          class="wa-field__input"
+                          id="kit-date-start"
+                          name="dateStart"
+                          type="date"
+                          value=""
+                          data-wa-field-input
+                        />
+                      </div>
+                      <span class="wa-date-range__sep" aria-hidden="true">至</span>
+                      <div class="wa-field wa-field--icon wa-date-range__field">
+                        <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                        <label class="wa-sr-only" for="kit-date-end">结束日期</label>
+                        <input
+                          class="wa-field__input"
+                          id="kit-date-end"
+                          name="dateEnd"
+                          type="date"
+                          value=""
+                          data-wa-field-input
+                        />
+                      </div>
+                    </div>
+                    <p class="wa-field__error" role="alert"></p>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item" data-validate="required" data-error="请选择日期">
+                    <label class="wa-label" for="kit-date">原生日期选择 <span class="wa-req">*</span></label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-date"
+                        name="date"
+                        type="date"
+                        value=""
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <p class="wa-field__error" role="alert"></p>
+                  </div>
+                  <div class="wa-form-item" data-validate="required" data-error="请选择时间">
+                    <label class="wa-label" for="kit-time">原生时间选择 <span class="wa-req">*</span></label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-clock wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-time"
+                        name="time"
+                        type="time"
+                        value=""
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <p class="wa-field__error" role="alert"></p>
+                  </div>
+                </div>
+                <p class="wa-kit__label" style="margin-top: 8px">定制时间组件（Vanilla Calendar Pro）</p>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-date">定制日期选择 DatePicker</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-date"
+                        name="customDate"
+                        type="text"
+                        placeholder="请选择日期"
+                        data-wa-date
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-range">定制日期范围 RangePicker</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-range"
+                        name="customRange"
+                        type="text"
+                        placeholder="开始日期 ~ 结束日期"
+                        data-wa-date="range"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-time">定制时间选择 TimePicker</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-clock wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-time"
+                        name="customTime"
+                        type="text"
+                        placeholder="请选择时间"
+                        data-wa-date="time"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-time-range">定制时间范围 TimeRange</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-clock wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-time-range"
+                        name="customTimeRange"
+                        type="text"
+                        placeholder="开始时间 ~ 结束时间"
+                        data-wa-date="time-range"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-datetime">定制日期和时间 DateTime</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-datetime"
+                        name="customDatetime"
+                        type="text"
+                        placeholder="请选择日期时间"
+                        data-wa-date="datetime"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-datetime-range">定制日期时间范围 DateTimeRange</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-datetime-range"
+                        name="customDatetimeRange"
+                        type="text"
+                        placeholder="开始时间 ~ 结束时间"
+                        data-wa-date="datetime-range"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-multiple">定制多选日 Multiple</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-multiple"
+                        name="customMultiple"
+                        type="text"
+                        placeholder="可点选多个日期"
+                        data-wa-date="multiple"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-week">定制周选择 Week</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-week"
+                        name="customWeek"
+                        type="text"
+                        placeholder="点周数或日期选整周"
+                        data-wa-date="week"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-month">定制月选择 Month</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-month"
+                        name="customMonth"
+                        type="text"
+                        placeholder="请选择月份"
+                        data-wa-date="month"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-custom-year">定制年选择 Year</label>
+                    <div class="wa-field wa-field--icon">
+                      <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+                      <input
+                        class="wa-field__input"
+                        id="kit-custom-year"
+                        name="customYear"
+                        type="text"
+                        placeholder="请选择年份"
+                        data-wa-date="year"
+                        data-wa-field-input
+                      />
+                      <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="wa-kit__form-pair">
+                  <div class="wa-form-item">
+                    <label class="wa-label" for="kit-slider">滑块</label>
+                    <div class="wa-slider" data-wa-slider>
+                      <input
+                        class="wa-slider__input"
+                        id="kit-slider"
+                        name="intensity"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="40"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="40"
+                      />
+                    </div>
+                    <div class="wa-slider__bounds" aria-hidden="true">
+                      <span class="wa-slider__bound" data-wa-slider-min>0</span>
+                      <span class="wa-slider__bound" data-wa-slider-max>100</span>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" id="kit-range-label">区间滑块</label>
+                    <div
+                      class="wa-slider wa-slider--range"
+                      data-wa-slider-range
+                      role="group"
+                      aria-labelledby="kit-range-label"
+                    >
+                      <input
+                        class="wa-slider__input wa-slider__input--min"
+                        id="kit-range-min"
+                        name="rangeMin"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="20"
+                        aria-label="区间起点"
+                      />
+                      <input
+                        class="wa-slider__input wa-slider__input--max"
+                        id="kit-range-max"
+                        name="rangeMax"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="70"
+                        aria-label="区间终点"
+                      />
+                    </div>
+                    <div class="wa-slider__bounds" aria-hidden="true">
+                      <span class="wa-slider__bound" data-wa-slider-min>0</span>
+                      <span class="wa-slider__bound" data-wa-slider-max>100</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="wa-form-item" data-validate="required" data-error="请填写补充说明">
+                  <label class="wa-label" for="kit-note">多行输入框 <span class="wa-req">*</span></label>
                   <div class="wa-field wa-field--textarea">
                     <textarea class="wa-field__textarea" id="kit-note" name="note" rows="3" maxlength="300" placeholder="补充说明…"></textarea>
                   </div>
+                  <p class="wa-field__error" role="alert"></p>
                 </div>
-                <div class="wa-form-item">
-                  <label class="wa-label" for="kit-fileInput">文件上传</label>
+                <div class="wa-form-item" data-validate="required" data-error="请上传文件">
+                  <label class="wa-label" for="kit-fileInput">文件上传 <span class="wa-req">*</span></label>
                   <div
                     class="wa-dropzone"
                     id="kit-dropzone"
@@ -474,22 +1224,57 @@
                     multiple
                     accept=".jpg,.jpeg,.png,.pdf,.zip,image/jpeg,image/png,application/pdf,application/zip"
                   />
+                  <p class="wa-field__error" role="alert"></p>
                 </div>
-                <div class="wa-form-item">
-                  <label class="wa-label" for="kit-slider">滑块</label>
-                  <div class="wa-slider" data-wa-slider>
-                    <input
-                      class="wa-slider__input"
-                      id="kit-slider"
-                      name="intensity"
-                      type="range"
-                      min="0"
-                      max="100"
-                      value="40"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      aria-valuenow="40"
-                    />
+                <div class="wa-kit__form-triple">
+                  <div class="wa-form-item">
+                    <label class="wa-label" id="kit-marker-label">标记选择器</label>
+                    <div
+                      class="wa-markers wa-markers--sm"
+                      id="kit-marker"
+                      data-wa-marker
+                      data-wa-marker-value="#14C9C9"
+                      data-wa-marker-default="#14C9C9"
+                      name="marker"
+                      role="group"
+                      aria-labelledby="kit-marker-label"
+                    >
+                      <button type="button" class="wa-marker" data-color="#14C9C9" aria-label="#14C9C9"></button>
+                      <button type="button" class="wa-marker" data-color="#F7BA1E" aria-label="#F7BA1E"></button>
+                      <button type="button" class="wa-marker" data-color="#3491FA" aria-label="#3491FA"></button>
+                      <button type="button" class="wa-marker" data-color="#00B42A" aria-label="#00B42A"></button>
+                      <button type="button" class="wa-marker" data-color="#F5319D" aria-label="#F5319D"></button>
+                      <button type="button" class="wa-marker" data-color="#F77234" aria-label="#F77234"></button>
+                      <button type="button" class="wa-marker" data-color="#722ED1" aria-label="#722ED1"></button>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" id="kit-rate-label">评分</label>
+                    <div class="wa-rate-with-text">
+                      <div
+                        data-wa-rate
+                        data-wa-rate-half
+                        data-wa-rate-value="4.5"
+                        data-wa-rate-default="4.5"
+                        data-wa-rate-clear
+                        data-wa-rate-text="#kit-rate-text"
+                        name="rate"
+                        aria-labelledby="kit-rate-label"
+                      ></div>
+                      <span class="wa-rate-with-text__label" id="kit-rate-text">推荐</span>
+                    </div>
+                  </div>
+                  <div class="wa-form-item">
+                    <label class="wa-label" id="kit-heart-label">心形</label>
+                    <div
+                      data-wa-rate
+                      data-wa-rate-icon="heart"
+                      data-wa-rate-value="3"
+                      data-wa-rate-default="3"
+                      data-wa-rate-clear
+                      name="heartRate"
+                      aria-labelledby="kit-heart-label"
+                    ></div>
                   </div>
                 </div>
                 <div class="wa-kit__choice">
@@ -525,7 +1310,7 @@
             <article class="wa-kit__card" id="kit-feedback">
               <header class="wa-kit__head">
                 <h3>反馈提示</h3>
-                <span>吐司提示 · 通知 · 轻提示 · 弹窗交互 · Alert · 空状态</span>
+                <span>吐司 · 通知 · 轻提示 · 弹窗 · 悬停提示 · 页内提示 · 空状态</span>
               </header>
               <div class="wa-kit__block">
                 <p class="wa-kit__label">吐司提示</p>
@@ -558,8 +1343,74 @@
                 <p class="wa-kit__label">弹窗交互</p>
                 <div class="wa-kit__row">
                   <button type="button" class="wa-btn wa-btn--primary" data-modal-open="demo-modal"><i class="fa-solid fa-window-maximize" aria-hidden="true"></i> 标准弹窗</button>
-                  <button type="button" class="wa-btn wa-btn--outline" data-modal-open="wechat-modal"><i class="fa-brands fa-weixin" aria-hidden="true"></i> 微信弹窗</button>
-                  <button type="button" class="wa-btn wa-btn--outline" data-kit-confirm><i class="fa-solid fa-circle-question" aria-hidden="true"></i> 确认弹窗</button>
+                  <button type="button" class="wa-btn wa-btn--outline" data-modal-open="form-scroll-modal"><i class="fa-solid fa-scroll" aria-hidden="true"></i> 表单弹窗</button>
+                  <button type="button" class="wa-btn wa-btn--outline" data-modal-open="wechat-modal"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> 定制弹窗</button>
+                  <button type="button" class="wa-btn wa-btn--outline" data-kit-confirm><i class="fa-regular fa-circle-question" aria-hidden="true"></i> 确认弹窗</button>
+                </div>
+              </div>
+              <div class="wa-kit__block">
+                <p class="wa-kit__label">悬停提示</p>
+                <div class="wa-kit__row wa-kit__tip-demos">
+                  <span class="wa-kit__hint">
+                    <button
+                      type="button"
+                      class="wa-label__tip wa-tip wa-tip--below"
+                      data-wa-tip-static
+                      aria-label="箭头居中"
+                    >
+                      <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                      <span class="wa-tip__bubble" role="tooltip">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>悬停或聚焦时显示说明</span>
+                      </span>
+                    </button>
+                    箭头居中
+                  </span>
+                  <span class="wa-kit__hint">
+                    <button
+                      type="button"
+                      class="wa-label__tip wa-tip wa-tip--below wa-tip--arrow-left"
+                      data-wa-tip-static
+                      aria-label="箭头在左"
+                    >
+                      <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                      <span class="wa-tip__bubble" role="tooltip">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>悬停或聚焦时显示说明</span>
+                      </span>
+                    </button>
+                    箭头在左
+                  </span>
+                  <span class="wa-kit__hint">
+                    <button
+                      type="button"
+                      class="wa-label__tip wa-tip wa-tip--below wa-tip--arrow-right"
+                      data-wa-tip-static
+                      aria-label="箭头在右"
+                    >
+                      <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                      <span class="wa-tip__bubble" role="tooltip">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>悬停或聚焦时显示说明</span>
+                      </span>
+                    </button>
+                    箭头在右
+                  </span>
+                  <span class="wa-kit__hint">
+                    <button
+                      type="button"
+                      class="wa-label__tip wa-tip wa-tip--right"
+                      data-wa-tip-static
+                      aria-label="右侧显示"
+                    >
+                      <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                      <span class="wa-tip__bubble" role="tooltip">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>悬停或聚焦时显示说明</span>
+                      </span>
+                    </button>
+                    右侧显示
+                  </span>
                 </div>
               </div>
               <div class="wa-kit__block">
@@ -629,7 +1480,7 @@
                         autocomplete="off"
                       />
                       <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
-                        <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+                        <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
                       </button>
                     </div>
                     <button type="button" class="wa-btn wa-btn--secondary wa-btn--sm" data-kit-table-export>
@@ -796,6 +1647,27 @@
                 </nav>
               </div>
             </article>
+
+            <article class="wa-kit__card" id="kit-scrollbar">
+              <header class="wa-kit__head">
+                <h3>浮层滚动条</h3>
+                <span>面板默认 · 悬停显示 · 可拖滑块 · WA_OVERLAY_SCROLLBAR</span>
+              </header>
+              <div class="wa-kit__block">
+                <p class="wa-kit__label">示意面板（悬停右侧滑块，可拖动）</p>
+                <div class="wa-sb-demo" data-wa-overlay-scroll>
+                  <p>1. 浮层滚动条用于下拉、级联、多选、弹窗内容区与侧栏等面板。</p>
+                  <p>2. 原生滚动条隐藏，悬停区域时显示极细滑块，不挤占内容宽度。</p>
+                  <p>3. 滑块可拖动；点击轨道可跳转；滚轮仍可滚动内容。</p>
+                  <p>4. 接入：引入 overlay-scrollbar.js，对节点调用 bind，或加 data-wa-overlay-scroll。</p>
+                  <p>5. 默认已挂到 combo / multi / cascader / modal body / rail-scroll。</p>
+                  <p>6. Token：--wa-sb-thin（默认 3px）、--wa-sb-thick（悬停 5px）。</p>
+                  <p>7. 明暗主题下拇指颜色随 --wa-sb-thumb / --wa-sb-thumb-hover 切换。</p>
+                  <p>8. 继续滚动以查看滑块随内容同步移动；轨道贴在面板右缘内侧。</p>
+                  <p>9. 面板过长时右侧出现滑块；内容不足时不显示。</p>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -858,6 +1730,117 @@
     </div>
   </div>
 
+  <div class="wa-modal" id="form-scroll-modal" role="dialog" aria-modal="true" aria-labelledby="form-scroll-modal-title" aria-describedby="form-scroll-modal-desc" aria-hidden="true">
+    <div class="wa-modal__overlay" aria-hidden="true"></div>
+    <div class="wa-modal__panel" tabindex="-1" role="document" style="width:min(480px, calc(100vw - 32px))">
+      <div class="wa-modal__header wa-modal__header--with-desc">
+        <div class="wa-modal__heading">
+          <h2 class="wa-modal__title" id="form-scroll-modal-title">新建项目</h2>
+          <p class="wa-modal__desc" id="form-scroll-modal-desc">正文区过长时启用浮层滚动条；标题与页脚固定。</p>
+        </div>
+        <button type="button" class="wa-modal__close" data-modal-close aria-label="关闭">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="wa-modal__body">
+        <form class="wa-form" id="form-scroll-modal-form" onsubmit="return false;">
+          <div class="wa-form-item">
+            <label class="wa-label" for="fsm-name">项目名称 <span class="wa-req">*</span></label>
+            <div class="wa-field">
+              <input class="wa-field__input" id="fsm-name" name="name" type="text" maxlength="64" placeholder="请输入项目名称" autocomplete="off" data-wa-field-input />
+              <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="wa-form-item">
+            <label class="wa-label" for="fsm-owner">负责人</label>
+            <div class="wa-field wa-field--icon">
+              <i class="fa-regular fa-user wa-field__icon" aria-hidden="true"></i>
+              <input class="wa-field__input" id="fsm-owner" name="owner" type="text" maxlength="32" placeholder="请输入负责人" autocomplete="off" data-wa-field-input />
+              <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="wa-form-item">
+            <label class="wa-label" for="fsm-email">联系邮箱</label>
+            <div class="wa-field wa-field--icon">
+              <i class="fa-regular fa-envelope wa-field__icon" aria-hidden="true"></i>
+              <input class="wa-field__input" id="fsm-email" name="email" type="email" maxlength="64" placeholder="name@example.com" autocomplete="off" data-wa-field-input />
+              <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="wa-form-item">
+            <label class="wa-label" for="fsm-city">所在城市</label>
+            <div class="wa-field">
+              <input class="wa-field__input" id="fsm-city" name="city" type="text" maxlength="32" placeholder="例如：杭州" autocomplete="off" data-wa-field-input />
+              <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="wa-form-item">
+            <label class="wa-label" for="fsm-budget">预算金额</label>
+            <div class="wa-field wa-field--append">
+              <input class="wa-field__input" id="fsm-budget" name="budget" type="text" inputmode="decimal" placeholder="请输入金额" autocomplete="off" data-wa-field-input />
+              <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+              </button>
+              <span class="wa-field__append">元</span>
+            </div>
+          </div>
+          <div class="wa-form-item">
+            <label class="wa-label" for="fsm-date">计划上线</label>
+            <div class="wa-field wa-field--icon">
+              <i class="fa-regular fa-calendar wa-field__icon" aria-hidden="true"></i>
+              <input
+                class="wa-field__input"
+                id="fsm-date"
+                name="date"
+                type="text"
+                placeholder="请选择日期"
+                autocomplete="off"
+                data-wa-date
+                data-wa-field-input
+              />
+              <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="wa-form-item">
+            <label class="wa-label" for="fsm-tags">标签</label>
+            <div class="wa-field">
+              <input class="wa-field__input" id="fsm-tags" name="tags" type="text" maxlength="64" placeholder="用逗号分隔，例如：MVP, 增长" autocomplete="off" data-wa-field-input />
+              <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
+                <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="wa-form-item">
+            <label class="wa-label" for="fsm-note">项目说明</label>
+            <div class="wa-field wa-field--textarea">
+              <textarea class="wa-field__textarea" id="fsm-note" name="note" rows="4" maxlength="300" placeholder="补充背景、目标与验收标准…"></textarea>
+            </div>
+          </div>
+          <div class="wa-form-item">
+            <label class="wa-check"><input type="checkbox" name="notify" checked /> 提交后发送邮件通知</label>
+          </div>
+          <div class="wa-form-item">
+            <label class="wa-switch"><input type="checkbox" name="public" role="switch" /> 对外可见</label>
+          </div>
+        </form>
+      </div>
+      <div class="wa-modal__footer">
+        <button type="button" class="wa-btn wa-btn--secondary" data-modal-close>取消</button>
+        <button type="button" class="wa-btn wa-btn--primary" data-modal-close data-kit-message="success" data-kit-message-text="已保存">保存</button>
+      </div>
+    </div>
+  </div>
+
   <div class="wa-modal wa-modal--wechat" id="wechat-modal" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title" aria-hidden="true">
     <div class="wa-modal__overlay" aria-hidden="true"></div>
     <div class="wa-modal__dialog">
@@ -909,17 +1892,29 @@
     </div>
   </div>
 
+  <script src="./assets/common/js/tip-place.js"></script>
   <script src="./assets/common/js/toast.js"></script>
   <script src="./assets/common/js/message.js"></script>
   <script src="./assets/common/js/notify.js"></script>
   <script src="./assets/common/js/field.js"></script>
-  <script src="./assets/common/js/confirm.js"></script>
-  <script src="./assets/common/js/dropdown.js"></script>
+  <script src="./assets/common/js/confirm.js"></script>  <script src="./assets/common/js/dropdown.js"></script>
+  <script src="./assets/common/js/overlay-scrollbar.js"></script>
   <script src="./assets/common/js/modal.js"></script>
   <script src="./assets/common/js/combo.js"></script>
+  <script src="./assets/common/js/multi-select.js"></script>
+  <script src="./assets/common/js/cascader.js"></script>
+  <script src="./assets/common/js/input-tag.js"></script>
+  <script src="./assets/common/js/suggest.js"></script>
+  <script src="./assets/common/js/otp.js"></script>
+  <script src="./assets/common/js/number.js"></script>
+  <script src="./assets/common/js/marker.js"></script>
+  <script src="./assets/common/js/rate.js"></script>
   <script src="./assets/common/js/tabs.js"></script>
   <script src="./assets/common/js/dropzone.js"></script>
   <script src="./assets/common/js/slider.js"></script>
+  <script src="./assets/common/js/color-picker.js"></script>
+  <script src="./assets/customize/date-picker/vanilla-calendar-pro/vanilla-calendar-pro.js"></script>
+  <script src="./assets/customize/date-picker/date-picker.js"></script>
   <script src="./assets/common/js/form.js"></script>
   <script src="./assets/common/js/choice.js"></script>
   <script src="./assets/common/js/table.js"></script>

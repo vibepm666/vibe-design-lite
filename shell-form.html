@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="./assets/common/css/global.css" />
   <link rel="stylesheet" href="./assets/common/css/chrome.css" />
   <link rel="stylesheet" href="./assets/common/css/components.css" />
+  <link rel="stylesheet" href="./assets/customize/date-picker/vanilla-calendar-pro/vanilla-calendar-pro.css" />
+  <link rel="stylesheet" href="./assets/customize/date-picker/wa-theme.css" />
   <link rel="stylesheet" href="./css/shell.css" />
   <script src="./assets/common/js/shell-boot.js"></script>
   <link rel="stylesheet" href="./css/shell-form.css" />
@@ -50,7 +52,7 @@
                 <label class="wa-label" for="ticket-title">工单标题 <span class="wa-req" aria-hidden="true">*</span></label>
                 <div class="wa-field">
                   <input class="wa-field__input" id="ticket-title" name="title" type="text" placeholder="一句话说明现象，例如：登录页验证码无法发送" data-wa-field-input required />
-                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
                 </div>
                 <p class="wa-field__error" role="alert"></p>
               </div>
@@ -149,7 +151,7 @@
                 <label class="wa-label" for="ticket-reporter">提交人 <span class="wa-req" aria-hidden="true">*</span></label>
                 <div class="wa-field">
                   <input class="wa-field__input" id="ticket-reporter" name="reporter" type="text" placeholder="提交人姓名" data-wa-field-input required />
-                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
                 </div>
                 <p class="wa-field__error" role="alert"></p>
               </div>
@@ -157,16 +159,25 @@
                 <label class="wa-label" for="ticket-assignee">受理人</label>
                 <div class="wa-field">
                   <input class="wa-field__input" id="ticket-assignee" name="assignee" type="text" placeholder="受理人（可选）" data-wa-field-input />
-                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
                 </div>
               </div>
               <div class="wa-form-item" data-validate="required" data-error="请选择期望解决时间" data-form-required>
                 <label class="wa-label" for="ticket-due">期望解决 <span class="wa-req" aria-hidden="true">*</span></label>
                 <div class="wa-field wa-field--icon">
                   <i class="fa-solid fa-calendar wa-field__icon" aria-hidden="true"></i>
-                  <input class="wa-field__input" id="ticket-due" name="due" type="datetime-local" data-wa-field-input required />
+                  <input
+                    class="wa-field__input"
+                    id="ticket-due"
+                    name="due"
+                    type="text"
+                    placeholder="请选择日期时间"
+                    data-wa-date="datetime"
+                    data-wa-field-input
+                    required
+                  />
                   <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true">
-                    <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+                    <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
                   </button>
                 </div>
                 <p class="wa-field__error" role="alert"></p>
@@ -197,14 +208,14 @@
                 <label class="wa-label" for="ticket-watcher">关注人</label>
                 <div class="wa-field">
                   <input class="wa-field__input" id="ticket-watcher" name="watcher" type="text" placeholder="关注人（可选）" data-wa-field-input />
-                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
                 </div>
               </div>
               <div class="wa-form-item">
                 <label class="wa-label" for="ticket-impact">影响范围</label>
                 <div class="wa-field">
                   <input class="wa-field__input" id="ticket-impact" name="impact" type="text" placeholder="例如：约 12% 新用户" data-wa-field-input />
-                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                  <button type="button" class="wa-field__clear" data-wa-field-clear aria-label="清空" aria-hidden="true"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
                 </div>
               </div>
               <div class="wa-form-item">
@@ -313,12 +324,15 @@
   </div>
 
   <script src="./assets/common/js/message.js"></script>
-  <script src="./assets/common/js/confirm.js"></script>
-  <script src="./assets/common/js/field.js"></script>
+  <script src="./assets/common/js/confirm.js"></script>  <script src="./assets/common/js/field.js"></script>
   <script src="./assets/common/js/form.js"></script>
   <script src="./assets/common/js/dropzone.js"></script>
+  <script src="./assets/common/js/overlay-scrollbar.js"></script>
   <script src="./assets/common/js/combo.js"></script>
   <script src="./assets/common/js/page-loading.js"></script>
+  <script src="./assets/common/js/tip-place.js"></script>
+  <script src="./assets/customize/date-picker/vanilla-calendar-pro/vanilla-calendar-pro.js"></script>
+  <script src="./assets/customize/date-picker/date-picker.js"></script>
   <script src="./assets/common/js/app-shell.js"></script>
   <script src="./js/shell.js"></script>
   <script src="./js/shell-form.js"></script>

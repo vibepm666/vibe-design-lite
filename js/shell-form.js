@@ -33,7 +33,7 @@
       "ticket-bizline": "增长",
       "ticket-reporter": "李晓雯",
       "ticket-assignee": "陈可",
-      "ticket-due": "2026-11-22T18:00",
+      "ticket-due": "2026-11-22 18:00",
       "ticket-product": "会员中心",
       "ticket-status": "处理中",
       "ticket-watcher": "周宁",
@@ -49,8 +49,9 @@
       var el = document.getElementById(fid);
       if (!el) return;
       el.value = map[fid];
-      if (el.tagName === "TEXTAREA") {
+      if (el.tagName === "TEXTAREA" || el.getAttribute("data-wa-date") != null) {
         el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
       }
     });
     [

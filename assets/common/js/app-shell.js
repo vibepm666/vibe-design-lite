@@ -326,6 +326,10 @@
       barBrandHost.outerHTML = barBrandHtml(options.brand || {});
     }
 
+    if (window.WA_OVERLAY_SCROLLBAR && typeof WA_OVERLAY_SCROLLBAR.bindPanels === "function") {
+      WA_OVERLAY_SCROLLBAR.bindPanels(document.querySelector(".wa-app") || document);
+    }
+
     return cfg;
   }
 
