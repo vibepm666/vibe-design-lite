@@ -136,11 +136,14 @@
 }
 
 .wa-kit__form {
+  box-sizing: border-box;
+  width: 100%;
   max-width: none;
+  min-width: 0;
   display: grid;
   /* 行距 / 列距对齐 shell-form__grid */
   gap: 20px 24px;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
 
@@ -149,27 +152,36 @@
   grid-column: 1 / -1;
   display: grid;
   gap: 20px 24px;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wa-kit__form > .wa-form-item,
+.wa-kit__form-pair > .wa-form-item,
+.wa-kit__form-triple > .wa-form-item {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 640px) {
   .wa-kit__form-triple {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 800px) {
   .wa-kit__form {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .wa-kit__form-pair {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .wa-kit__form-triple {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .wa-kit__form > .wa-form-item:has(.wa-dropzone),
@@ -254,6 +266,7 @@
 
 .wa-kit__card {
   box-sizing: border-box;
+  overflow-x: clip;
 }
 
 /* —— 内容区移动端 —— */
