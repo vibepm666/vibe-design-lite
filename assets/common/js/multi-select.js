@@ -1,6 +1,7 @@
 /**
  * 多选下拉：select[multiple][data-wa-multi]
- * 触发区展示标签；data-wa-multi-max-tag 默认 4，超出显示 +N。
+ * 触发区强制单行：按容器宽度动态决定可见标签数，超出 +N；
+ * data-wa-multi-max-tag 为上限（默认 4）；data-wa-multi-fit="0" 关闭动态、仅用上限。
  * 输入筛选：选项≥6 默认开；data-wa-multi-filter="1" 强制开 / "0" 强制关。
  * 搜索框嵌在原选择框（标签后），无匹配显示「暂无数据」。
  *
@@ -21,6 +22,10 @@
   function maxTagOf(select) {
     var n = parseInt(select.getAttribute("data-wa-multi-max-tag") || "4", 10);
     return Number.isFinite(n) && n > 0 ? n : 2;
+  }
+
+  function fitEnabled(select) {
+    return select.getAttribute("data-wa-multi-fit") !== "0";
   }
 
   function selectedOptions(select) {
@@ -225,9 +230,83 @@
       filterInput.placeholder = hasPicked ? "" : placeholderOf(select);
     }
 
+    function makeTag(opt) {
+      var chip = document.createElement("span");
+      chip.className = "wa-multi__tag";
+      chip.innerHTML =
+        '<span class="wa-multi__tag-text"></span>' +
+        '<button type="button" class="wa-multi__tag-x" aria-label="移除"></button>';
+      chip.querySelector(".wa-multi__tag-text").textContent = opt.textContent;
+      chip.querySelector(".wa-multi__tag-x").innerHTML =
+        '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+      chip.querySelector(".wa-multi__tag-x").addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        opt.selected = false;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        sync();
+      });
+      return chip;
+    }
+
+    function makeMore(n) {
+      var more = document.createElement("span");
+      more.className = "wa-multi__more";
+      more.textContent = "+" + n;
+      return more;
+    }
+
+    /** 可用宽度内尽量单行塞标签；max-tag 为上限 */
+    function fitCount(picked, maxCap) {
+      if (!picked.length) return 0;
+      if (!fitEnabled(select) || picked.length <= 1) return Math.min(picked.length, maxCap);
+
+      var trailW = trail.offsetWidth || 22;
+      var filterW = filterInput ? 64 : 0;
+      var gap = 6;
+      var avail = wrap.clientWidth - trailW - filterW - 4;
+      if (avail < 40) return Math.min(picked.length, maxCap);
+
+      var probe = document.createElement("span");
+      probe.className = "wa-multi__tags";
+      probe.style.cssText =
+        "position:absolute;left:-9999px;top:0;visibility:hidden;display:flex;flex-wrap:nowrap;gap:6px;pointer-events:none;";
+      document.body.appendChild(probe);
+
+      var i;
+      var best = 1;
+      for (i = 1; i <= Math.min(picked.length, maxCap); i += 1) {
+        probe.innerHTML = "";
+        var j;
+        for (j = 0; j < i; j += 1) {
+          var chip = document.createElement("span");
+          chip.className = "wa-multi__tag";
+          /* 含关闭钮占位，宽度与真实标签一致 */
+          chip.innerHTML =
+            '<span class="wa-multi__tag-text"></span>' +
+            '<button type="button" class="wa-multi__tag-x" tabindex="-1" aria-hidden="true">' +
+            '<i class="fa-solid fa-xmark" aria-hidden="true"></i></button>';
+          chip.querySelector(".wa-multi__tag-text").textContent = picked[j].textContent;
+          probe.appendChild(chip);
+        }
+        var rest = picked.length - i;
+        if (rest > 0) {
+          var more = document.createElement("span");
+          more.className = "wa-multi__more";
+          more.textContent = "+" + rest;
+          probe.appendChild(more);
+        }
+        if (probe.offsetWidth <= avail) best = i;
+        else break;
+      }
+      document.body.removeChild(probe);
+      return best;
+    }
+
     function sync() {
       var picked = selectedOptions(select);
-      var maxTag = maxTagOf(select);
+      var maxCap = maxTagOf(select);
+      var showN = fitCount(picked, maxCap);
       tags.innerHTML = "";
       if (!picked.length) {
         if (!filterable) {
@@ -237,30 +316,11 @@
           tags.appendChild(ph);
         }
       } else {
-        var show = picked.slice(0, maxTag);
-        show.forEach(function (opt) {
-          var chip = document.createElement("span");
-          chip.className = "wa-multi__tag";
-          chip.innerHTML =
-            '<span class="wa-multi__tag-text"></span>' +
-            '<button type="button" class="wa-multi__tag-x" aria-label="移除"></button>';
-          chip.querySelector(".wa-multi__tag-text").textContent = opt.textContent;
-          chip.querySelector(".wa-multi__tag-x").innerHTML =
-            '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
-          chip.querySelector(".wa-multi__tag-x").addEventListener("click", function (ev) {
-            ev.preventDefault();
-            ev.stopPropagation();
-            opt.selected = false;
-            select.dispatchEvent(new Event("change", { bubbles: true }));
-            sync();
-          });
-          tags.appendChild(chip);
+        picked.slice(0, showN).forEach(function (opt) {
+          tags.appendChild(makeTag(opt));
         });
-        if (picked.length > maxTag) {
-          var more = document.createElement("span");
-          more.className = "wa-multi__more";
-          more.textContent = "+" + (picked.length - maxTag);
-          tags.appendChild(more);
+        if (picked.length > showN) {
+          tags.appendChild(makeMore(picked.length - showN));
         }
       }
       if (filterInput) {
@@ -443,6 +503,17 @@
     }
     sync();
     select.addEventListener("change", sync);
+
+    if (typeof ResizeObserver !== "undefined") {
+      var roTimer = 0;
+      var ro = new ResizeObserver(function () {
+        window.clearTimeout(roTimer);
+        roTimer = window.setTimeout(sync, 50);
+      });
+      ro.observe(wrap);
+    } else {
+      window.addEventListener("resize", sync);
+    }
 
     var form = select.closest("form");
     if (form) {

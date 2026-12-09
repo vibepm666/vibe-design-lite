@@ -266,7 +266,6 @@
 
 .wa-kit__card {
   box-sizing: border-box;
-  overflow-x: clip;
 }
 
 /* —— 内容区移动端 —— */

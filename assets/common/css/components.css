@@ -14,7 +14,6 @@
   width: 100%;
   max-width: 28rem;
   min-width: 0;
-  overflow-x: clip;
 }
 
 /* display 覆盖 UA [hidden] 时须显式隐藏 */
@@ -3671,7 +3670,7 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
   position: absolute;
   left: 50%;
   z-index: 61;
-  transform: translateX(-50%);
+  transform: translateX(calc(-50% + var(--wa-tip-shift-x, 0px)));
   padding: var(--wa-tip-pad-y) var(--wa-tip-pad-x);
   border-radius: var(--wa-tip-radius);
   background: var(--wa-tip-bg);
@@ -3680,7 +3679,11 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
   font-size: var(--wa-tip-fs);
   font-weight: var(--wa-tip-fw);
   line-height: 1.35;
-  white-space: nowrap;
+  white-space: normal;
+  width: max-content;
+  max-width: min(17.5rem, calc(100vw - 24px));
+  box-sizing: border-box;
+  text-align: left;
   opacity: 0;
   pointer-events: none;
   box-shadow:
@@ -3787,7 +3790,7 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
  */
 .wa-tip--arrow-left[data-tip]:not(.wa-tip--left):not(.wa-tip--right)::after {
   left: 50%;
-  transform: translateX(-28px);
+  transform: translateX(calc(-28px + var(--wa-tip-shift-x, 0px)));
 }
 
 .wa-tip--arrow-left[data-tip]:not(.wa-tip--left):not(.wa-tip--right)::before {
@@ -3798,7 +3801,7 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
 
 .wa-tip--arrow-right[data-tip]:not(.wa-tip--left):not(.wa-tip--right)::after {
   left: 50%;
-  transform: translateX(calc(-100% + 28px));
+  transform: translateX(calc(-100% + 28px + var(--wa-tip-shift-x, 0px)));
 }
 
 .wa-tip--arrow-right[data-tip]:not(.wa-tip--left):not(.wa-tip--right)::before {
@@ -3836,9 +3839,9 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
   left: 50%;
   z-index: 61;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  transform: translateX(-50%);
+  transform: translateX(calc(-50% + var(--wa-tip-shift-x, 0px)));
   padding: var(--wa-tip-pad-y) var(--wa-tip-pad-x);
   border-radius: var(--wa-tip-radius);
   background: var(--wa-tip-bg);
@@ -3848,7 +3851,8 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
   font-weight: var(--wa-tip-fw);
   line-height: 1.45;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+  width: max-content;
   max-width: min(17.5rem, calc(100vw - 24px));
   opacity: 0;
   pointer-events: none;
@@ -3861,6 +3865,7 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
 
 .wa-tip__bubble > i {
   flex: 0 0 auto;
+  margin-top: 0.15em;
   font-size: 1em;
   line-height: 1;
   color: var(--wa-color-primary);
@@ -3874,7 +3879,8 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
 .wa-tip__bubble::after {
   content: "";
   position: absolute;
-  left: 50%;
+  /* 气泡平移时箭头反向补偿，保持对准宿主图标中心 */
+  left: calc(50% - var(--wa-tip-shift-x, 0px));
   z-index: 0;
   width: calc(var(--wa-tip-arrow) * 2);
   height: var(--wa-tip-arrow);
@@ -3907,21 +3913,21 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
 }
 
 .wa-tip--arrow-left:not(.wa-tip--left):not(.wa-tip--right) > .wa-tip__bubble {
-  transform: translateX(calc(-1 * var(--wa-tip-arrow-inset)));
+  transform: translateX(calc(-1 * var(--wa-tip-arrow-inset) + var(--wa-tip-shift-x, 0px)));
 }
 
 .wa-tip--arrow-left:not(.wa-tip--left):not(.wa-tip--right) > .wa-tip__bubble::after {
-  left: var(--wa-tip-arrow-inset);
+  left: calc(var(--wa-tip-arrow-inset) - var(--wa-tip-shift-x, 0px));
   right: auto;
   transform: translateX(-50%);
 }
 
 .wa-tip--arrow-right:not(.wa-tip--left):not(.wa-tip--right) > .wa-tip__bubble {
-  transform: translateX(calc(-100% + var(--wa-tip-arrow-inset)));
+  transform: translateX(calc(-100% + var(--wa-tip-arrow-inset) + var(--wa-tip-shift-x, 0px)));
 }
 
 .wa-tip--arrow-right:not(.wa-tip--left):not(.wa-tip--right) > .wa-tip__bubble::after {
-  left: calc(100% - var(--wa-tip-arrow-inset));
+  left: calc(100% - var(--wa-tip-arrow-inset) - var(--wa-tip-shift-x, 0px));
   right: auto;
   transform: translateX(-50%);
 }
@@ -3979,28 +3985,6 @@ html[data-theme="dark"] .wa-progress-seg__item.is-on {
 .wa-tip:hover > .wa-tip__bubble,
 .wa-tip:focus-visible > .wa-tip__bubble {
   opacity: 1;
-}
-
-/* 窄屏：长说明换行，避免绝对定位气泡撑出横向滚动 */
-@media (max-width: 480px) {
-  .wa-tip__bubble {
-    white-space: normal;
-    align-items: flex-start;
-  }
-
-  .wa-tip__bubble > i {
-    margin-top: 0.15em;
-  }
-
-  /* arrow-left 长气泡易向右溢出：改为贴齐宿主并限制在视口内 */
-  .wa-tip--arrow-left:not(.wa-tip--left):not(.wa-tip--right) > .wa-tip__bubble {
-    left: 0;
-    transform: none;
-  }
-
-  .wa-tip--arrow-left:not(.wa-tip--left):not(.wa-tip--right) > .wa-tip__bubble::after {
-    left: 12px;
-  }
 }
 
 /* 可选浅色；壳与橱窗默认统一暗色 */
@@ -4076,7 +4060,7 @@ html[data-theme="dark"] .wa-tooltip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transform: translateX(-50%);
+  transform: translateX(calc(-50% + var(--wa-tip-shift-x, 0px)));
   padding: 10px 14px;
   border-radius: 12px;
   background: var(--wa-tooltip-bg);
@@ -4084,7 +4068,10 @@ html[data-theme="dark"] .wa-tooltip {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
-  white-space: nowrap;
+  white-space: normal;
+  width: max-content;
+  max-width: min(17.5rem, calc(100vw - 24px));
+  box-sizing: border-box;
   opacity: 0;
   pointer-events: none;
   box-shadow:
@@ -4095,17 +4082,18 @@ html[data-theme="dark"] .wa-tooltip {
 
 .wa-tooltip__bubble > i {
   flex: 0 0 auto;
+  margin-top: 0.15em;
   font-size: 1em;
   line-height: 1;
   color: var(--wa-color-primary);
 }
 
-/* 实色箭头 1px 压进接缝 */
+/* 实色箭头 1px 压进接缝；气泡平移时反向补偿对准宿主 */
 .wa-tooltip__bubble::after {
   content: "";
   position: absolute;
   top: calc(100% - var(--wa-tooltip-arrow-tuck));
-  left: 50%;
+  left: calc(50% - var(--wa-tip-shift-x, 0px));
   z-index: 0;
   width: calc(var(--wa-tooltip-arrow) * 2);
   height: var(--wa-tooltip-arrow);
@@ -4149,31 +4137,31 @@ html[data-theme="dark"] .wa-tooltip {
 
 /* 箭头水平：左 / 中（默认）/ 右 — 箭头中线对准宿主中心 */
 .wa-tooltip--arrow-left .wa-tooltip__bubble {
-  transform: translateX(calc(-1 * var(--wa-tooltip-arrow-inset)));
+  transform: translateX(calc(-1 * var(--wa-tooltip-arrow-inset) + var(--wa-tip-shift-x, 0px)));
 }
 
 .wa-tooltip--arrow-left .wa-tooltip__bubble::after {
-  left: var(--wa-tooltip-arrow-inset);
+  left: calc(var(--wa-tooltip-arrow-inset) - var(--wa-tip-shift-x, 0px));
   right: auto;
   transform: translateX(-50%);
 }
 
 .wa-tooltip--arrow-right .wa-tooltip__bubble {
-  transform: translateX(calc(-100% + var(--wa-tooltip-arrow-inset)));
+  transform: translateX(calc(-100% + var(--wa-tooltip-arrow-inset) + var(--wa-tip-shift-x, 0px)));
 }
 
 .wa-tooltip--arrow-right .wa-tooltip__bubble::after {
-  left: calc(100% - var(--wa-tooltip-arrow-inset));
+  left: calc(100% - var(--wa-tooltip-arrow-inset) - var(--wa-tip-shift-x, 0px));
   right: auto;
   transform: translateX(-50%);
 }
 
 .wa-tooltip--below.wa-tooltip--arrow-left .wa-tooltip__bubble {
-  transform: translateX(calc(-1 * var(--wa-tooltip-arrow-inset)));
+  transform: translateX(calc(-1 * var(--wa-tooltip-arrow-inset) + var(--wa-tip-shift-x, 0px)));
 }
 
 .wa-tooltip--below.wa-tooltip--arrow-right .wa-tooltip__bubble {
-  transform: translateX(calc(-100% + var(--wa-tooltip-arrow-inset)));
+  transform: translateX(calc(-100% + var(--wa-tooltip-arrow-inset) + var(--wa-tip-shift-x, 0px)));
 }
 
 .wa-tooltip:hover .wa-tooltip__bubble,
@@ -5708,8 +5696,12 @@ html[data-theme="dark"] .wa-spotlight-host {
   align-items: center;
 }
 .wa-field--cascader { padding: 0 9px 0 12px; }
-/* 多选 / 标签：高度随标签换行增长，覆盖 .wa-field 固定高 */
-.wa-field.wa-field--multi,
+/* 多选：单行高度；标签输入仍可随换行增高 */
+.wa-field.wa-field--multi {
+  height: var(--wa-field-h, 44px);
+  min-height: var(--wa-field-h, 44px);
+  align-items: center;
+}
 .wa-field.wa-field--tags {
   height: auto;
   min-height: var(--wa-field-h, 44px);
@@ -5725,8 +5717,10 @@ html[data-theme="dark"] .wa-spotlight-host {
   gap: 4px;
   width: 100%;
   box-sizing: border-box;
-  min-height: var(--wa-field-inner-h, 42px);
-  padding: 6px 0;
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
 }
 .wa-multi__native {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -5735,8 +5729,22 @@ html[data-theme="dark"] .wa-spotlight-host {
 .wa-multi__trigger {
   flex: 1; min-width: 0; display: flex; align-items: center; margin: 0; padding: 0;
   border: 0; background: transparent; cursor: pointer; text-align: left; font: inherit; outline: none;
+  overflow: hidden;
 }
-.wa-multi__tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+/* 强制单行；可见个数由 JS 按宽度动态裁切为 +N */
+.wa-multi__tags {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.wa-multi__tag,
+.wa-multi__more {
+  flex: 0 0 auto;
+}
 .wa-multi__placeholder { color: var(--wa-color-muted); font-size: 14px; }
 .wa-multi__tag,
 .wa-input-tag__tag {
