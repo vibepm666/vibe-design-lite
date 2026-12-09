@@ -783,7 +783,7 @@ html[data-theme="dark"] .wa-markers--sm .wa-marker.is-active {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  max-height: 280px;
+  max-height: 220px;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -921,7 +921,8 @@ html[data-theme="dark"] .wa-markers--sm .wa-marker.is-active {
 
 .wa-combo__option:hover,
 .wa-combo__option:focus,
-.wa-combo__option:focus-visible {
+.wa-combo__option:focus-visible,
+.wa-combo__option.is-highlight {
   outline: none;
   box-shadow: none;
   background: var(--wa-color-fill-1);
@@ -931,6 +932,12 @@ html[data-theme="dark"] .wa-markers--sm .wa-marker.is-active {
   background: var(--wa-color-primary-soft);
   color: var(--wa-color-primary);
   font-weight: 600;
+}
+/* 自动完成/提及：aria-selected 仅表示当前键盘高亮项（无持久选中态），视觉与悬停一致 */
+.wa-suggest-panel .wa-combo__option[aria-selected="true"] {
+  background: var(--wa-color-fill-1);
+  color: var(--wa-color-text);
+  font-weight: 400;
 }
 
 .wa-field--select.is-open,
@@ -5762,7 +5769,7 @@ html[data-theme="dark"] .wa-spotlight-host {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  max-height: 300px;
+  max-height: 220px;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -5843,7 +5850,8 @@ html[data-theme="dark"] .wa-spotlight-host {
   transition: background var(--wa-duration-fast, 150ms) ease;
 }
 .wa-multi__option:hover,
-.wa-multi__option:focus-visible {
+.wa-multi__option:focus-visible,
+.wa-multi__option.is-highlight {
   background: var(--wa-color-fill-1);
   outline: none;
 }
@@ -5853,7 +5861,8 @@ html[data-theme="dark"] .wa-spotlight-host {
   font-weight: 400;
 }
 .wa-multi__option.is-selected:hover,
-.wa-multi__option.is-selected:focus-visible {
+.wa-multi__option.is-selected:focus-visible,
+.wa-multi__option.is-selected.is-highlight {
   background: var(--wa-color-fill-1);
 }
 /* 复选框：对齐 .wa-check input */
@@ -5909,7 +5918,7 @@ html[data-theme="dark"] .wa-spotlight-host {
   flex: 0 0 140px;
   width: 140px;
   min-width: 140px;
-  max-height: 240px;
+  max-height: 220px;
   overflow-x: hidden;
   overflow-y: auto;
   /* 上下内边距在列上；左右由选项 margin 承担，滚动条可贴列右缘 */
@@ -5955,7 +5964,8 @@ html[data-theme="dark"] .wa-spotlight-host {
   color: var(--wa-color-muted);
 }
 .wa-cascader__option:hover,
-.wa-cascader__option:focus-visible {
+.wa-cascader__option:focus-visible,
+.wa-cascader__option.is-keyboard-active {
   background: var(--wa-color-fill-1);
   outline: none;
 }
@@ -5965,7 +5975,8 @@ html[data-theme="dark"] .wa-spotlight-host {
   font-weight: 600;
 }
 .wa-cascader__option.is-active:hover,
-.wa-cascader__option.is-active:focus-visible {
+.wa-cascader__option.is-active:focus-visible,
+.wa-cascader__option.is-active.is-keyboard-active {
   background: var(--wa-color-fill-1);
 }
 .wa-cascader__option.is-active i { color: var(--wa-color-primary); }

@@ -12,6 +12,7 @@
 
   var openApi = null;
   var FILTER_AUTO_MIN = 6;
+  var uid = 0;
 
   function placeholderOf(select) {
     return select.getAttribute("data-placeholder") || "请选择";
@@ -85,6 +86,7 @@
     var filterable = isFilterable(select);
     var filterInput = null;
     var emptyEl = null;
+    var active = -1;
     if (filterable) {
       filterInput = document.createElement("input");
       filterInput.type = "text";
@@ -117,6 +119,7 @@
       btn.className = "wa-multi__option";
       btn.setAttribute("role", "option");
       btn.setAttribute("data-value", opt.value);
+      btn.id = trigger.id ? trigger.id + "-opt-" + list.children.length : "wa-multi-opt-" + (++uid);
       btn.innerHTML =
         '<span class="wa-multi__check" aria-hidden="true"></span>' +
         '<span class="wa-multi__label"></span>';
@@ -153,6 +156,61 @@
       });
       if (emptyEl) emptyEl.hidden = visible > 0;
       list.hidden = visible === 0;
+      resyncHighlight();
+    }
+
+    function currentVisible() {
+      return Array.prototype.filter.call(list.querySelectorAll(".wa-multi__option"), function (btn) {
+        return !btn.parentNode.hidden;
+      });
+    }
+
+    function setHighlight(i) {
+      var btns = currentVisible();
+      Array.prototype.forEach.call(btns, function (b) { b.classList.remove("is-highlight"); });
+      if (i >= 0 && i < btns.length) {
+        active = i;
+        var btn = btns[i];
+        btn.classList.add("is-highlight");
+        if (filterInput) {
+          if (btn.id) filterInput.setAttribute("aria-activedescendant", btn.id);
+          else filterInput.removeAttribute("aria-activedescendant");
+        }
+        if (btn.id) trigger.setAttribute("aria-activedescendant", btn.id);
+        else trigger.removeAttribute("aria-activedescendant");
+        if (btn.scrollIntoView) btn.scrollIntoView({ block: "nearest" });
+      } else {
+        active = -1;
+        if (filterInput) filterInput.removeAttribute("aria-activedescendant");
+        trigger.removeAttribute("aria-activedescendant");
+      }
+    }
+
+    function clearHighlight() { setHighlight(-1); }
+
+    function moveHighlight(delta) {
+      var btns = currentVisible();
+      if (!btns.length) return;
+      var next = active < 0
+        ? (delta > 0 ? 0 : btns.length - 1)
+        : (active + delta + btns.length) % btns.length;
+      setHighlight(next);
+    }
+
+    function pickHighlighted() {
+      var btns = currentVisible();
+      if (active >= 0 && active < btns.length) btns[active].click();
+    }
+
+    function resyncHighlight() {
+      if (panel.hidden) { clearHighlight(); return; }
+      var btns = currentVisible();
+      if (!btns.length) { clearHighlight(); return; }
+      var idx = -1;
+      for (var i = 0; i < btns.length; i += 1) {
+        if (btns[i].getAttribute("aria-selected") === "true") { idx = i; break; }
+      }
+      setHighlight(idx >= 0 ? idx : 0);
     }
 
     function resetFilter() {
@@ -224,15 +282,21 @@
     function place() {
       var r = field.getBoundingClientRect();
       var gap = 4;
-      var h = panel.offsetHeight || 280;
-      var top = r.bottom + gap;
-      if (top + h > window.innerHeight - 8) {
-        var above = r.top - h - gap;
-        if (above >= 8) top = above;
-      }
-      panel.style.top = Math.round(top) + "px";
+      var maxH = 220;
+      var spaceBelow = window.innerHeight - r.bottom - gap;
+      var spaceAbove = r.top - gap;
+      var openUp = spaceBelow < 120 && spaceAbove > spaceBelow;
       panel.style.left = Math.round(r.left) + "px";
       panel.style.width = Math.round(r.width) + "px";
+      if (openUp) {
+        panel.style.top = "auto";
+        panel.style.bottom = Math.round(window.innerHeight - r.top + gap) + "px";
+        panel.style.maxHeight = Math.min(maxH, Math.max(120, spaceAbove)) + "px";
+      } else {
+        panel.style.bottom = "auto";
+        panel.style.top = Math.round(r.bottom + gap) + "px";
+        panel.style.maxHeight = Math.min(maxH, Math.max(120, spaceBelow)) + "px";
+      }
       if (window.WA_OVERLAY_SCROLLBAR && typeof WA_OVERLAY_SCROLLBAR.refresh === "function") {
         WA_OVERLAY_SCROLLBAR.refresh(list);
       }
@@ -248,6 +312,7 @@
       } else if (openApi === api) {
         openApi = null;
         resetFilter();
+        clearHighlight();
       }
       trigger.setAttribute("aria-expanded", open ? "true" : "false");
       panel.hidden = !open;
@@ -262,6 +327,8 @@
             } catch (e) {}
           });
         }
+        /* 展开不预设键盘焦点；方向键/输入筛选时再建立高亮 */
+        clearHighlight();
       }
     }
 
@@ -291,8 +358,23 @@
 
     trigger.addEventListener("click", openFromField);
     trigger.addEventListener("keydown", function (ev) {
+      if (ev.target === filterInput) return;
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        if (panel.hidden) {
+          setOpen(true);
+          setHighlight(ev.key === "ArrowDown" ? 0 : currentVisible().length - 1);
+        } else {
+          moveHighlight(ev.key === "ArrowDown" ? 1 : -1);
+        }
+        return;
+      }
       if (ev.key === "Enter" || ev.key === " ") {
-        if (ev.target === filterInput) return;
+        if (!panel.hidden && active >= 0) {
+          ev.preventDefault();
+          pickHighlighted();
+          return;
+        }
         ev.preventDefault();
         setOpen(panel.hidden);
       }
@@ -315,14 +397,24 @@
         ev.stopPropagation();
         if (panel.hidden) setOpen(true);
       });
-      filterInput.addEventListener("focus", function () {
-        if (panel.hidden) setOpen(true);
-      });
       filterInput.addEventListener("input", function () {
         if (panel.hidden) setOpen(true);
         applyFilter();
       });
       filterInput.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+          ev.preventDefault();
+          if (panel.hidden) setOpen(true);
+          else moveHighlight(ev.key === "ArrowDown" ? 1 : -1);
+          return;
+        }
+        if (ev.key === "Enter") {
+          if (!panel.hidden && active >= 0) {
+            ev.preventDefault();
+            pickHighlighted();
+          }
+          return;
+        }
         if (ev.key === "Escape") {
           ev.stopPropagation();
           setOpen(false);

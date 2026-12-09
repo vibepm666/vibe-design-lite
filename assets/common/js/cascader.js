@@ -13,6 +13,7 @@
 
   var openApi = null;
   var instances = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+  var uid = 0;
 
   function parseJson(raw, fallback) {
     if (!raw) return fallback;
@@ -92,6 +93,8 @@
     panel.hidden = true;
 
     var activePath = values.slice();
+    var focusLevel = 0;
+    var focusIndex = -1;
 
     function syncHidden() {
       hidden.value = values.join(",");
@@ -149,10 +152,11 @@
       columns.forEach(function (col) {
         var colEl = document.createElement("div");
         colEl.className = "wa-cascader__col";
-        col.nodes.forEach(function (node) {
+        col.nodes.forEach(function (node, idx) {
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "wa-cascader__option";
+          btn.id = "wa-cascader-opt-" + col.level + "-" + idx + "-" + (++uid);
           var selected = String(activePath[col.level]) === String(node.value);
           btn.classList.toggle("is-active", selected);
           btn.setAttribute("aria-selected", selected ? "true" : "false");
@@ -170,7 +174,11 @@
             ev.stopPropagation();
             activePath = activePath.slice(0, col.level);
             activePath.push(node.value);
+            focusLevel = col.level;
+            focusIndex = col.nodes.indexOf(node);
             if (node.children && node.children.length) {
+              focusLevel = col.level + 1;
+              focusIndex = -1;
               renderPanel();
               place();
               return;
@@ -193,11 +201,63 @@
           sbCleanups.push(WA_OVERLAY_SCROLLBAR.bind(colEl, panel));
         }
       });
+      applyCascaderHighlight();
+    }
+
+    function applyCascaderHighlight() {
+      var cols = panel.querySelectorAll(".wa-cascader__col");
+      Array.prototype.forEach.call(panel.querySelectorAll(".wa-cascader__option"), function (b) {
+        b.classList.remove("is-keyboard-active");
+      });
+      if (panel.hidden || !cols.length) {
+        trigger.removeAttribute("aria-activedescendant");
+        return;
+      }
+      if (focusLevel >= cols.length) focusLevel = cols.length - 1;
+      var btns = cols[focusLevel].querySelectorAll(".wa-cascader__option");
+      if (!btns.length) {
+        trigger.removeAttribute("aria-activedescendant");
+        return;
+      }
+      if (focusIndex < 0 || focusIndex >= btns.length) focusIndex = 0;
+      var btn = btns[focusIndex];
+      btn.classList.add("is-keyboard-active");
+      if (btn.id) trigger.setAttribute("aria-activedescendant", btn.id);
+      else trigger.removeAttribute("aria-activedescendant");
+      if (btn.scrollIntoView) btn.scrollIntoView({ block: "nearest" });
+    }
+
+    function setCascaderHighlight(level, index) {
+      focusLevel = level;
+      focusIndex = index;
+      applyCascaderHighlight();
+    }
+
+    function focusBtn() {
+      var cols = panel.querySelectorAll(".wa-cascader__col");
+      if (focusLevel >= cols.length) return null;
+      var btns = cols[focusLevel].querySelectorAll(".wa-cascader__option");
+      return focusIndex >= 0 && focusIndex < btns.length ? btns[focusIndex] : null;
+    }
+
+    function activeIndexInCol(level) {
+      var cols = panel.querySelectorAll(".wa-cascader__col");
+      if (level >= cols.length) return -1;
+      var btns = cols[level].querySelectorAll(".wa-cascader__option");
+      for (var i = 0; i < btns.length; i += 1) {
+        if (btns[i].getAttribute("aria-selected") === "true") return i;
+      }
+      return -1;
     }
 
     function place() {
       var r = host.getBoundingClientRect();
-      panel.style.top = Math.round(r.bottom + 4) + "px";
+      var gap = 4;
+      var maxH = 220;
+      var spaceBelow = window.innerHeight - r.bottom - gap;
+      var spaceAbove = r.top - gap;
+      var openUp = spaceBelow < 120 && spaceAbove > spaceBelow;
+      var availH = Math.min(maxH, Math.max(120, openUp ? spaceAbove : spaceBelow));
       panel.style.left = Math.round(r.left) + "px";
       panel.style.width = "";
       var pw = panel.offsetWidth || 0;
@@ -205,14 +265,25 @@
       if (parseFloat(panel.style.left) > maxLeft) {
         panel.style.left = Math.round(maxLeft) + "px";
       }
+      var cols = panel.querySelectorAll(".wa-cascader__col");
+      Array.prototype.forEach.call(cols, function (col) {
+        col.style.maxHeight = availH + "px";
+      });
+      if (openUp) {
+        panel.style.top = "auto";
+        panel.style.bottom = Math.round(window.innerHeight - r.top + gap) + "px";
+      } else {
+        panel.style.bottom = "auto";
+        panel.style.top = Math.round(r.bottom + gap) + "px";
+      }
       if (window.WA_OVERLAY_SCROLLBAR && typeof WA_OVERLAY_SCROLLBAR.refresh === "function") {
-        Array.prototype.forEach.call(panel.querySelectorAll(".wa-cascader__col"), function (col) {
+        Array.prototype.forEach.call(cols, function (col) {
           WA_OVERLAY_SCROLLBAR.refresh(col);
         });
       }
     }
 
-    function setOpen(open) {
+    function setOpen(open, focusOnOpen) {
       if (open) {
         if (openApi && openApi !== api) openApi.setOpen(false);
         if (window.WA_COMBO && typeof WA_COMBO.closeAll === "function") WA_COMBO.closeAll();
@@ -220,6 +291,8 @@
         if (window.WA_DROPDOWN && typeof WA_DROPDOWN.closeAll === "function") WA_DROPDOWN.closeAll();
         openApi = api;
         activePath = values.slice();
+        focusLevel = 0;
+        focusIndex = -1;
         renderPanel();
       } else if (openApi === api) {
         openApi = null;
@@ -227,7 +300,21 @@
       trigger.setAttribute("aria-expanded", open ? "true" : "false");
       panel.hidden = !open;
       host.classList.toggle("is-open", open);
-      if (open) place();
+      if (open) {
+        place();
+        if (focusOnOpen !== false) {
+          focusIndex = activeIndexInCol(0);
+          applyCascaderHighlight();
+        } else {
+          focusIndex = -1;
+          trigger.removeAttribute("aria-activedescendant");
+        }
+      } else {
+        trigger.removeAttribute("aria-activedescendant");
+        Array.prototype.forEach.call(panel.querySelectorAll(".wa-cascader__option"), function (b) {
+          b.classList.remove("is-keyboard-active");
+        });
+      }
     }
 
     function setOptions(next) {
@@ -260,7 +347,43 @@
     trigger.addEventListener("click", function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
-      setOpen(panel.hidden);
+      setOpen(panel.hidden, false);
+    });
+    trigger.addEventListener("keydown", function (ev) {
+      var key = ev.key;
+      if (key === "Escape") return;
+      if (panel.hidden) {
+        if (key === "ArrowDown" || key === "ArrowUp" || key === "Enter" || key === " ") {
+          ev.preventDefault();
+          setOpen(true);
+        }
+        return;
+      }
+      var cols = panel.querySelectorAll(".wa-cascader__col");
+      if (!cols.length) return;
+      if (key === "ArrowDown" || key === "ArrowUp") {
+        ev.preventDefault();
+        var btns = cols[focusLevel].querySelectorAll(".wa-cascader__option");
+        if (!btns.length) return;
+        var next = focusIndex < 0
+          ? (key === "ArrowDown" ? 0 : btns.length - 1)
+          : (focusIndex + (key === "ArrowDown" ? 1 : -1) + btns.length) % btns.length;
+        setCascaderHighlight(focusLevel, next);
+      } else if (key === "ArrowRight") {
+        ev.preventDefault();
+        var cur = focusBtn();
+        if (cur && cur.querySelector(".fa-chevron-right")) cur.click();
+      } else if (key === "ArrowLeft") {
+        ev.preventDefault();
+        if (focusLevel > 0) {
+          var lv = focusLevel - 1;
+          setCascaderHighlight(lv, activeIndexInCol(lv));
+        }
+      } else if (key === "Enter" || key === " ") {
+        ev.preventDefault();
+        var target = focusBtn();
+        if (target) target.click();
+      }
     });
     clearBtn.addEventListener("click", function (ev) {
       ev.preventDefault();

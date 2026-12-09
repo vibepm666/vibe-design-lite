@@ -182,7 +182,7 @@
         : options.filter(function (item) {
             return String(item).toLowerCase().indexOf(q) !== -1;
           });
-      active = filtered.length ? 0 : -1;
+      active = q && filtered.length ? 0 : -1;
       open();
       renderOptions(drop, filtered, active, pick);
       placePanel(drop.panel, drop.list, field);
@@ -200,7 +200,9 @@
 
     function move(delta) {
       if (!isOpen() || !filtered.length) return;
-      active = (active + delta + filtered.length) % filtered.length;
+      active = active < 0
+        ? (delta > 0 ? 0 : filtered.length - 1)
+        : (active + delta + filtered.length) % filtered.length;
       renderOptions(drop, filtered, active, pick);
       var sel = drop.list.querySelector('.wa-combo__option[aria-selected="true"]');
       if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest" });
@@ -318,7 +320,7 @@
         : options.filter(function (item) {
             return String(item).toLowerCase().indexOf(q) !== -1;
           });
-      active = filtered.length ? 0 : -1;
+      active = q && filtered.length ? 0 : -1;
       open();
       renderOptions(drop, filtered, active, pick);
       placePanel(drop.panel, drop.list, field);
@@ -345,7 +347,9 @@
 
     function move(delta) {
       if (!isOpen() || !filtered.length) return;
-      active = (active + delta + filtered.length) % filtered.length;
+      active = active < 0
+        ? (delta > 0 ? 0 : filtered.length - 1)
+        : (active + delta + filtered.length) % filtered.length;
       renderOptions(drop, filtered, active, pick);
       var sel = drop.list.querySelector('.wa-combo__option[aria-selected="true"]');
       if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest" });
